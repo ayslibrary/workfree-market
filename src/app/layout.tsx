@@ -22,8 +22,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "WorkFree Market - 10강 마스터클래스 강의 플랫폼",
-  description: "www.workfreemarket.com 공식 10분 단기 완성 동영상 강의 수강 플랫폼",
+  title: "WorkFree Market - 엑셀 AI 자동화 마스터 플랫폼",
+  description: "www.workfreemarket.com 공식 엑셀 AI 자동화 마스터 수강 플랫폼",
 };
 
 export default function RootLayout({
@@ -36,6 +36,11 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <head>
+        {/* Modern Premium Typography Stack: Pretendard (Korean) + Plus Jakarta Sans (English) + Gowun Batang (Serif) */}
+        <link rel="stylesheet" as="style" crossOrigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov.min.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Batang:wght@700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
         {gaId && (
           <>
             <Script
@@ -56,7 +61,7 @@ export default function RootLayout({
         )}
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-950 text-slate-100 min-h-screen`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#f8fafc] text-slate-900 min-h-screen`}
       >
         {children}
         <Analytics />

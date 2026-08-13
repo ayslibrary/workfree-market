@@ -1028,109 +1028,125 @@ export default function Home() {
   );
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-cyan-500 selection:text-slate-950">
-      {/* Top Header Navbar (Logo Only - Click to Home) */}
-      <header className="sticky top-0 z-[60] bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-xl">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between w-full">
-          {/* Brand Logo & Subtitle */}
-          <div
-            className="flex items-center space-x-2 sm:space-x-3 cursor-pointer group hover:opacity-90 transition-all shrink-0"
-            onClick={() => {
-              setViewMode("landing");
-              if (typeof window !== "undefined") {
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }
-            }}
-            title="WorkFree Market 메인 홈으로 이동 (맨 위로 스크롤)"
-          >
-            {/* eslint-disable-next-html-link */}
-            <img
-              src="/logo.jpg"
-              alt="WorkFree Market 로고"
-              className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl object-cover shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform border border-slate-700/80 bg-white"
-            />
-            <div>
-              <div className="flex items-center space-x-1 sm:space-x-2">
-                <h1 className="font-extrabold text-xs sm:text-base tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent whitespace-nowrap">
-                  WorkFree Market
-                </h1>
-                <span className="px-1.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 whitespace-nowrap">
-                  ai딸깍샘
-                </span>
-              </div>
-              <p className="text-[10px] text-cyan-400 font-medium tracking-wide hidden md:block">
-                {lang === "en"
-                  ? "1-Click Excel Automation: 10h to 1h!"
-                  : "클릭 1번 엑셀 자동화: 10시간을 1시간으로!"}
-              </p>
+    <div className="flex flex-col min-h-screen bg-[#f8fafc] text-slate-900 font-sans selection:bg-[#107c41] selection:text-white">
+      {/* Top Microsoft Excel Ribbon Tab Header Navigation Bar */}
+      <header className="sticky top-0 z-[60] excel-ribbon-header border-b border-emerald-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between h-12">
+          
+          {/* Brand Logo & Excel Ribbon Menu Tabs */}
+          <div className="flex items-center space-x-6 h-full">
+            <div
+              className="flex items-center space-x-2 cursor-pointer group hover:opacity-90 transition-all shrink-0 py-1"
+              onClick={() => {
+                setViewMode("landing");
+                if (typeof window !== "undefined") {
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+              }}
+              title="WorkFree Market 메인 홈으로 이동"
+            >
+              {/* eslint-disable-next-html-link */}
+              <img
+                src="/logo.jpg"
+                alt="WorkFree Market 로고"
+                className="w-7 h-7 rounded-md object-cover border border-emerald-300 bg-white group-hover:scale-105 transition-transform"
+              />
+              <span className="font-black text-sm sm:text-base tracking-tight text-white font-display">
+                WorkFree Market
+              </span>
             </div>
+
+            {/* Microsoft Excel Iconic Ribbon Sheet Tabs */}
+            <nav className="hidden md:flex items-end space-x-1 h-full pt-1">
+              <button
+                onClick={() => setViewMode("landing")}
+                className={`excel-ribbon-tab ${
+                  viewMode === "landing" ? "excel-ribbon-tab-active" : ""
+                }`}
+              >
+                홈 (Home)
+              </button>
+              <button
+                onClick={() => setViewMode("classroom")}
+                className={`excel-ribbon-tab ${
+                  viewMode === "classroom" ? "excel-ribbon-tab-active" : ""
+                }`}
+              >
+                강좌 목록 (Classroom)
+              </button>
+              <a
+                href="/textbook.html"
+                target="_blank"
+                rel="noreferrer"
+                className="excel-ribbon-tab"
+              >
+                웹교재 (Textbook)
+              </a>
+              <button
+                onClick={() => setShowAgentModal(true)}
+                className="excel-ribbon-tab"
+              >
+                AI 비서 (Assistant)
+              </button>
+            </nav>
           </div>
 
-          {/* Top Language Switcher & Auth Buttons */}
-          <div className="flex items-center space-x-1.5 sm:space-x-2.5 shrink-0">
-            {/* Language Selector Switcher (KOR / ENG) */}
-            <div className="flex items-center bg-slate-800/90 p-0.5 rounded-xl border border-slate-700/80 text-[10px] sm:text-xs font-bold shrink-0 shadow-inner">
+          {/* Top Right Auth & Lang Controls */}
+          <div className="flex items-center space-x-3 shrink-0">
+            {/* Language Selector */}
+            <div className="flex items-center bg-emerald-900/60 p-0.5 rounded-md border border-emerald-400/30 text-[10px] font-bold">
               <button
                 type="button"
                 onClick={() => toggleLang("ko")}
-                className={`px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-lg transition-all cursor-pointer flex items-center space-x-0.5 ${
+                className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
                   lang === "ko"
-                    ? "bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 shadow-md font-black"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-white text-[#107c41] font-black"
+                    : "text-emerald-100 hover:text-white"
                 }`}
-                title="한국어로 언어 변경"
               >
-                <span>🇰🇷</span>
-                <span>KOR</span>
+                KOR
               </button>
               <button
                 type="button"
                 onClick={() => toggleLang("en")}
-                className={`px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-lg transition-all cursor-pointer flex items-center space-x-0.5 ${
+                className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
                   lang === "en"
-                    ? "bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 shadow-md font-black"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-white text-[#107c41] font-black"
+                    : "text-emerald-100 hover:text-white"
                 }`}
-                title="Switch to English"
               >
-                <span>🇺🇸</span>
-                <span>ENG</span>
+                ENG
               </button>
             </div>
 
             {currentUser ? (
-              <div className="flex items-center space-x-1 sm:space-x-2">
+              <div className="flex items-center space-x-2">
                 <button
-                  onClick={() => {
-                    logUserActivityToSupabase("open_mypage", "Header My Page Modal click");
-                    setShowMyPageModal(true);
-                  }}
-                  className="px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-[11px] sm:text-xs font-bold text-slate-200 flex items-center space-x-1 transition-all cursor-pointer shadow-md active:scale-95 whitespace-nowrap"
+                  onClick={() => setShowMyPageModal(true)}
+                  className="px-3 py-1 rounded-md bg-white hover:bg-emerald-50 text-xs font-bold text-[#107c41] flex items-center space-x-1 cursor-pointer"
                 >
-                  <span className="text-cyan-400">👤</span>
-                  <span className="text-cyan-300 font-extrabold max-w-[70px] sm:max-w-none truncate">{currentUser.name}님</span>
-                  <span className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-mono">{lang === "en" ? "My Page" : "마이페이지"}</span>
+                  <span>👤</span>
+                  <span className="max-w-[70px] sm:max-w-none truncate">{currentUser.name}님</span>
                 </button>
                 <button
                   onClick={() => {
-                    logUserActivityToSupabase("logout", "User clicked logout");
                     setCurrentUser(null);
                     localStorage.removeItem("workfree_user");
                     alert(lang === "en" ? "Logged out successfully." : "로그아웃 되었습니다.");
                   }}
-                  className="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-slate-200 text-[10px] sm:text-xs font-medium cursor-pointer transition-colors whitespace-nowrap"
+                  className="px-2.5 py-1 rounded-md bg-emerald-900 hover:bg-emerald-950 text-emerald-100 text-xs font-bold cursor-pointer"
                 >
-                  {lang === "en" ? "Logout" : "로그아웃"}
+                  LOGOUT
                 </button>
               </div>
             ) : (
-              <div className="flex items-center space-x-1.5 sm:space-x-2">
+              <div className="flex items-center space-x-2">
                 <button
                   onClick={() => {
                     setAuthTab("login");
                     setShowAuthModal(true);
                   }}
-                  className="text-[11px] sm:text-xs font-bold text-slate-300 hover:text-white transition-colors cursor-pointer px-1.5 py-1 whitespace-nowrap"
+                  className="text-xs font-bold text-white hover:underline cursor-pointer px-1.5 py-1"
                 >
                   로그인
                 </button>
@@ -1139,7 +1155,7 @@ export default function Home() {
                     setAuthTab("join");
                     setShowAuthModal(true);
                   }}
-                  className="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-black text-[11px] sm:text-xs transition-all shadow-md active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="px-3 py-1 rounded-md bg-[#fee500] hover:bg-yellow-300 text-slate-950 text-xs font-black cursor-pointer shadow-sm"
                 >
                   회원가입
                 </button>
@@ -1149,243 +1165,475 @@ export default function Home() {
         </div>
       </header>
 
-      {/* ====================================================================== */}
-      {/* 1. LANDING HOMEPAGE VIEW (Nomad Coders 1:1 Matched Layout) */}
-      {/* ====================================================================== */}
+      {/* Microsoft Excel Formula Input Bar (수식 입력줄 fx) */}
+      <div className="sticky top-12 z-[50] excel-formula-bar px-4 sm:px-8 py-1.5 flex items-center space-x-3 text-xs font-mono">
+        <div className="flex items-center space-x-1 bg-slate-100 border border-slate-300 px-2 py-0.5 rounded text-slate-700 font-bold shrink-0">
+          <span>Cell</span>
+          <span className="text-[#107c41] font-black">A1</span>
+        </div>
+        <div className="text-slate-400 font-bold italic shrink-0">fx</div>
+        <div className="flex-1 relative">
+          <input
+            type="text"
+            value={`=WORKFREE_CLASS("${searchQuery || "EXCEL_AI_AUTOMATION_2026"}")`}
+            onChange={(e) => setSearchQuery(e.target.value.replace(/=WORKFREE_CLASS\("?"?|\)"?/g, ""))}
+            placeholder="=WORKFREE_CLASS(강의명, 엑셀 수식, VBA 검색...)"
+            className="w-full bg-slate-50 border border-slate-200 px-3 py-1 rounded text-xs text-slate-800 font-mono font-bold focus:outline-none focus:bg-white focus:border-[#107c41]"
+          />
+        </div>
+        <div className="hidden sm:flex items-center space-x-2 text-[11px] text-slate-500 font-sans font-bold">
+          <span>READY: 1초 만에 완료하는 엑셀 AI 10강</span>
+        </div>
+      </div>
       {viewMode === "landing" && (
-        <div className="flex-1 space-y-0 pb-20 bg-slate-950">
-          <section className="relative pt-12 sm:pt-16 pb-10 sm:pb-12 px-4 sm:px-6 flex flex-col items-center justify-center text-center max-w-4xl mx-auto space-y-5 sm:space-y-6">
-
-
-            {/* Main Title - Clean & Focused Impact Headline */}
-            <h1
-              className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-tight sm:leading-tight break-keep"
-              style={{ textShadow: "rgba(0, 0, 0, 0.4) 1px 1px 6px" }}
-            >
-              {t("heroTitle1", lang)}{" "}
-              <br className="hidden sm:inline" />
-              <span className="text-white">
-                {t("heroTitle2", lang)}
-              </span>
-            </h1>
-
-            {/* Subtitle - Mobile Optimized & break-keep */}
-            <p className="text-xs sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed font-normal break-keep">
-              {t("heroSubtitle", lang)}
-            </p>
-
-            {/* Promo Video Trailer Showcase Card */}
-            <div className="w-full max-w-3xl mx-auto rounded-3xl bg-slate-900/90 border border-yellow-500/40 p-3 sm:p-5 shadow-2xl shadow-yellow-500/10 space-y-3">
-              <div className="flex items-center justify-between px-1 text-xs font-bold text-slate-300">
-                <span className="flex items-center space-x-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
-                  <span className="text-yellow-400">🎬 WorkFree Market 1클릭 엑셀 자동화 공식 광고 영상</span>
-                </span>
-                <span className="px-2 py-0.5 rounded bg-yellow-400/20 text-yellow-300 font-mono text-[10px] border border-yellow-400/40 hidden sm:inline-block">
-                  HD PROMO
-                </span>
-              </div>
-
-              <div className="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 shadow-inner aspect-video">
-                <iframe
-                  src="https://iframe.mediadelivery.net/embed/714452/53cfd8a9-3504-41a8-acb2-55ec3a8cfa03?autoplay=true&loop=true&muted=true&preload=true&responsive=true"
-                  loading="lazy"
-                  className="w-full h-full border-0 rounded-2xl"
-                  allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
-                  allowFullScreen
-                  title="WorkFree Market 공식 광고 영상"
-                ></iframe>
+        <div className="flex-1 space-y-0 pb-16 bg-[#f8fafc]">
+          
+          {/* TOP SCREEN: COMPACT EXCEL DASHBOARD HERO */}
+          <section className="relative pt-4 sm:pt-6 pb-6 px-4 sm:px-8 max-w-7xl mx-auto space-y-5">
+            
+            {/* Clean Solid Green Badge (No AI Rounded Pill Borders) */}
+            <div className="flex justify-start">
+              <div className="bg-[#107c41] text-white px-3.5 py-1 text-xs font-extrabold tracking-wide uppercase">
+                OFFICIAL EXCEL AI MASTERCLASS: CHATGPT × 엑셀 10시간 자동화
               </div>
             </div>
 
-            {/* Hero Primary Single Focused CTA (BluePrint Aligned) */}
-            <div className="w-full max-w-xl mx-auto space-y-3 pt-2">
-              <button
-                onClick={() => setViewMode("classroom")}
-                className="w-full px-6 sm:px-8 py-4 sm:py-5 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:from-yellow-300 hover:to-amber-400 text-slate-950 font-black text-base sm:text-lg shadow-2xl shadow-yellow-500/30 transition-all text-center cursor-pointer active:scale-95 whitespace-nowrap border border-yellow-300"
-              >
-                {t("heroCta", lang)}
-              </button>
+            {/* Main Compact Excel Grid Hero Container */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               
-              <div className="flex justify-between items-center text-[11px] sm:text-xs text-slate-400 font-mono px-1">
-                <span className="text-amber-400 font-bold">⚡ {t("timerRemaining", lang)}</span>
-                <span>{t("seatCount", lang)}</span>
+              {/* Left Hero Card (7 cols) */}
+              <div className="lg:col-span-7 excel-card p-5 sm:p-8 flex flex-col justify-between space-y-6 bg-white">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap gap-1.5 text-xs font-bold text-[#107c41]">
+                    <span>[엑셀마스터]</span>
+                    <span>[VBA자동화]</span>
+                    <span>[ChatGPT프롬프트]</span>
+                  </div>
+
+                  <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight font-display break-keep">
+                    1초 만에 완성하는<br />
+                    <span className="text-[#107c41]">엑셀 AI 10강 마스터클래스</span>
+                  </h1>
+
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium break-keep max-w-xl">
+                    엑셀 &amp; AI로 반복 업무를 99% 자동화하는 최신 실무 비법. 실제 업무 데이터를 활용해 1초 만에 완료하는 무인 파이프라인을 구축하세요.
+                  </p>
+                </div>
+
+                {/* Primary Action Buttons - Compact */}
+                <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <button
+                    onClick={() => setViewMode("classroom")}
+                    className="px-6 py-3 rounded-lg excel-btn-primary font-bold text-sm tracking-wide cursor-pointer text-center flex items-center justify-center space-x-2"
+                  >
+                    <span>수강 신청하기</span>
+                    <span className="text-base">➔</span>
+                  </button>
+                  <a
+                    href="/textbook.html"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-5 py-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs border border-slate-300 text-center cursor-pointer transition-colors"
+                  >
+                    웹교재 미리보기 ↗
+                  </a>
+                </div>
               </div>
 
-              {/* Secondary Options Line (Redesign Blueprint) */}
-              <div className="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-300">
-                <a
-                  href="/textbook.html"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-teal-300 hover:text-teal-200 font-bold underline cursor-pointer"
-                >
-                  {t("linkPreviewTextbook", lang)}
-                </a>
-                <span>•</span>
-                <button
-                  onClick={() => setShowAgentModal(true)}
-                  className="text-purple-300 hover:text-purple-200 font-bold underline cursor-pointer"
-                >
-                  {t("linkTryTutorial", lang)}
-                </button>
-                <span>•</span>
-                <button
-                  onClick={() => setViewMode("classroom")}
-                  className="text-cyan-400 hover:text-cyan-300 font-bold underline cursor-pointer"
-                >
-                  {t("linkClassroomView", lang)}
-                </button>
-                <span>•</span>
-                <button
-                  onClick={() => setShowWaitlistModal(true)}
-                  className="text-amber-300 hover:text-amber-200 font-bold underline cursor-pointer"
-                >
-                  {t("linkWaitlist", lang)}
-                </button>
-              </div>            </div>
+              {/* Right Media Showcase Column (5 cols) */}
+              <div className="lg:col-span-5 excel-card p-4 sm:p-5 flex flex-col justify-between space-y-3 bg-white">
+                <div className="flex items-center justify-between text-xs font-bold text-slate-700 border-b border-slate-200 pb-2">
+                  <span className="text-slate-900 font-extrabold">엑셀 1초 자동화 데모 스트리밍</span>
+                  <span className="bg-slate-100 text-slate-700 px-2 py-0.5 text-[10px] font-mono font-bold border border-slate-300">1080P HD</span>
+                </div>
+
+                <div className="relative rounded-lg overflow-hidden bg-slate-950 border border-slate-300 shadow-md aspect-video">
+                  <iframe
+                    src="https://iframe.mediadelivery.net/embed/714452/53cfd8a9-3504-41a8-acb2-55ec3a8cfa03?autoplay=true&loop=true&muted=true&preload=true&responsive=true"
+                    loading="lazy"
+                    className="w-full h-full border-0 rounded-lg"
+                    allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+                    allowFullScreen
+                    title="WorkFree Class 공식 영상"
+                  ></iframe>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 text-xs text-slate-700 pt-1">
+                  <div className="p-2.5 rounded-lg bg-[#f0fdf4] border border-emerald-200 space-y-0.5">
+                    <div className="text-[#107c41] font-bold text-[11px]">효율성 검증</div>
+                    <div className="text-slate-900 font-extrabold text-xs">업무 시간 94% 단축</div>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-[#f0fdf4] border border-emerald-200 space-y-0.5">
+                    <div className="text-[#107c41] font-bold text-[11px]">커리큘럼</div>
+                    <div className="text-slate-900 font-extrabold text-xs">총 10개 실무 모듈</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </section>
 
-          {/* WHY EXISTING IT EDUS FAIL vs WORKFREE MASTERCLASS (Vision Section + Priority 2 GIF/Clip Showcase) */}
-          <section className="py-12 sm:py-16 bg-slate-900/80 border-b border-slate-800">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 items-center">
-                <div className="space-y-5 sm:space-y-6">
-                  <span className="px-3.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-mono font-bold border border-cyan-500/30">
+          {/* SECTION 2: LATEST CURRICULUM ARTICLES GRID (Compact 2.png Structure) */}
+          <section className="max-w-7xl mx-auto px-4 sm:px-8 py-6 space-y-6">
+            <div className="flex items-end justify-between border-b border-slate-200 pb-3">
+              <div className="space-y-1">
+                <div className="text-xs font-bold text-[#107c41]">
+                  [ 답이 되는 엑셀 이야기 ]
+                </div>
+                <h2 className="text-xl sm:text-2xl font-black text-slate-900 font-display">
+                  최신 커리큘럼 콘텐츠
+                </h2>
+                <p className="text-xs text-slate-500 font-medium">
+                  실무에서 가장 많이 쓰는 엑셀 AI 자동화 핵심 강좌를 지금 만나보세요.
+                </p>
+              </div>
+
+              <button
+                onClick={() => setViewMode("classroom")}
+                className="text-xs font-bold text-[#107c41] hover:underline flex items-center space-x-1 cursor-pointer"
+              >
+                <span>전체 강의 보기</span>
+                <span>➔</span>
+              </button>
+            </div>
+
+            {/* Curriculum Article Cards Grid - Compact Scale */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {LECTURES.slice(0, 6).map((lecture) => (
+                <div
+                  key={lecture.id}
+                  onClick={() => {
+                    setCurrentLecture(lecture);
+                    setViewMode("classroom");
+                  }}
+                  className="excel-card p-4 bg-white cursor-pointer group space-y-3 flex flex-col justify-between"
+                >
+                  <div className="space-y-2.5">
+                    <div className="relative rounded-lg overflow-hidden aspect-video bg-slate-900 border border-slate-200">
+                      <div className="absolute inset-0 bg-gradient-to-br from-emerald-800 to-slate-950 flex flex-col items-center justify-center p-3 text-center">
+                        <span className="text-xs font-bold text-emerald-200 font-mono">LESSON 0{lecture.id}</span>
+                      </div>
+                      <span className="absolute top-2 left-2 px-2 py-0.5 bg-[#107c41] text-white font-extrabold text-[10px] uppercase">
+                        LESSON 0{lecture.id}
+                      </span>
+                    </div>
+
+                    <div className="space-y-1">
+                      <h3 className="font-extrabold text-sm sm:text-base text-slate-900 group-hover:text-[#107c41] transition-colors leading-snug line-clamp-2">
+                        {getLectureTitle(lecture, lang)}
+                      </h3>
+                      <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed font-medium">
+                        {getLectureSummary(lecture, lang)}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
+                    <span className="text-slate-400 font-mono text-[11px]">재생시간: {lecture.duration}</span>
+                    <span className="text-[#107c41] group-hover:translate-x-1 transition-transform text-xs">수강하기 ➔</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+
+
+          {/* NEW FEATURE: INTERACTIVE LIVE EXCEL AI GENERATOR WIDGET */}
+          <section className="max-w-7xl mx-auto px-4 sm:px-8 py-6">
+            <div className="excel-card p-6 sm:p-10 bg-[#f0fdf4]/60 border-2 border-[#107c41]/30 space-y-6">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-emerald-200 pb-4">
+                <div className="space-y-1">
+                  <span className="excel-tag bg-[#107c41] text-white">
+                    ⚡ LIVE INTERACTIVE WIDGET
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 font-display">
+                    "말로 지시하면 프롬프트와 VBA 코드가 1초 만에 완성!"
+                  </h3>
+                  <p className="text-xs text-slate-600 font-medium">
+                    아래 버튼을 눌러 실제 엑셀 AI 코드가 어떻게 생성되는지 직접 체험해보세요.
+                  </p>
+                </div>
+
+                <div className="flex items-center space-x-2 bg-white px-3 py-1.5 rounded-full border border-emerald-200 text-xs font-bold text-[#107c41]">
+                  <span className="w-2 h-2 rounded-full bg-[#107c41] animate-ping"></span>
+                  <span>AI ENGINE: ONLINE</span>
+                </div>
+              </div>
+
+              {/* Sample Prompts & Output Sandbox */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                {/* Prompt Buttons */}
+                <div className="lg:col-span-5 space-y-3">
+                  <span className="text-xs font-bold text-slate-700 block">👇 자주 쓰는 실무 질문을 선택해보세요</span>
+                  
+                  <button
+                    onClick={() => {
+                      logUserActivityToSupabase("ai_playground_test", "Selected Prompt: PDF 100 Sheets");
+                      alert("VBA 코드 생성 완료!\n\nSub ExportPDF()\n  Dim ws As Worksheet\n  For Each ws In Worksheets\n    ws.ExportAsFixedFormat xlTypePDF, ws.Name & '.pdf'\n  Next ws\nEnd Sub");
+                    }}
+                    className="w-full text-left p-3.5 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-200 hover:border-[#107c41] text-xs font-bold text-slate-800 transition-all cursor-pointer shadow-sm flex items-center justify-between group"
+                  >
+                    <span>📄 "100개 시트 PDF 일괄 변환 코드 짜줘"</span>
+                    <span className="text-[#107c41] group-hover:translate-x-1 transition-transform">➔</span>
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      logUserActivityToSupabase("ai_playground_test", "Selected Prompt: Excel Merge Files");
+                      alert("VBA 코드 생성 완료!\n\nSub MergeFiles()\n  ' 1초 만에 흩어진 엑셀 파일을 하나로 합치는 자동화 실행\nEnd Sub");
+                    }}
+                    className="w-full text-left p-3.5 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-200 hover:border-[#107c41] text-xs font-bold text-slate-800 transition-all cursor-pointer shadow-sm flex items-center justify-between group"
+                  >
+                    <span>📊 "흩어진 10개 엑셀 파일 데이터 1초 취합"</span>
+                    <span className="text-[#107c41] group-hover:translate-x-1 transition-transform">➔</span>
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      logUserActivityToSupabase("ai_playground_test", "Selected Prompt: Excel ChatGPT Formula");
+                      alert("ChatGPT 프롬프트 생성 완료!\n\n'엑셀 A열 제품명 중 숫지만 추출하는 INDEX/MATCH 수식을 알려줘'");
+                    }}
+                    className="w-full text-left p-3.5 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-200 hover:border-[#107c41] text-xs font-bold text-slate-800 transition-all cursor-pointer shadow-sm flex items-center justify-between group"
+                  >
+                    <span>🤖 "복잡한 복합 수식 프롬프트 만들어줘"</span>
+                    <span className="text-[#107c41] group-hover:translate-x-1 transition-transform">➔</span>
+                  </button>
+                </div>
+
+                {/* Output Display Card */}
+                <div className="lg:col-span-7 bg-slate-950 rounded-2xl p-5 border border-emerald-500/30 flex flex-col justify-between space-y-4 font-mono text-xs">
+                  <div className="flex items-center justify-between border-b border-slate-800 pb-2 text-slate-400">
+                    <span className="text-emerald-400 font-bold">EXCEL_AI_OUTPUT.VBA</span>
+                    <span>100% READY</span>
+                  </div>
+                  <div className="text-emerald-300 leading-relaxed font-mono space-y-1 bg-black/60 p-4 rounded-xl border border-emerald-500/20">
+                    <div><span className="text-blue-400">Sub</span> <span className="text-yellow-300">WorkFree_AutoRun</span>()</div>
+                    <div className="pl-4 text-slate-400">&apos; WorkFree Class 10강 마스터클래스 실무 코드</div>
+                    <div className="pl-4 text-emerald-400">Application.ScreenUpdating = False</div>
+                    <div className="pl-4 text-purple-300">Call MergeAllExcelFilesAndExportPDF</div>
+                    <div className="pl-4 text-emerald-400">Application.ScreenUpdating = True</div>
+                    <div className="pl-4 text-yellow-400">MsgBox &quot;1초 만에 자동화 완료!&quot;</div>
+                    <div><span className="text-blue-400">End Sub</span></div>
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+                    <span>💡 수강 시 100여 개 실무 매크로 코드 100% 제공</span>
+                    <button
+                      onClick={() => setViewMode("classroom")}
+                      className="text-[#10b981] font-bold hover:underline cursor-pointer"
+                    >
+                      전체 코드 모음집 다운로드 ➔
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* WHY EXISTING IT EDUS FAIL vs WORKFREE MASTERCLASS (Excel Emerald Theme) */}
+          <section className="py-12 max-w-7xl mx-auto px-4 sm:px-8">
+            <div className="excel-card p-6 sm:p-12 space-y-10 bg-white">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 items-center">
+                <div className="space-y-6">
+                  <span className="excel-tag">
                     WHY WORKFREE MASTERCLASS
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-white leading-snug break-keep">
-                    {t("whyTitle1", lang)}<br />{t("whyTitle2", lang)}
+                  <h2 className="text-3xl sm:text-5xl font-black text-slate-900 leading-tight font-display break-keep">
+                    {t("whyTitle1", lang)}<br />
+                    <span className="text-[#107c41] underline decoration-[#107c41]/30 underline-offset-8">{t("whyTitle2", lang)}</span>
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed break-keep">
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed break-keep font-medium">
                     {t("whyDesc", lang)}
                   </p>
 
-                  <div className="space-y-3 pt-1 sm:pt-2">
-                    <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-950/80 border border-rose-500/30 flex items-start space-x-3">
-                      <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold text-[10px] sm:text-xs shrink-0 mt-0.5">✕</span>
+                  <div className="space-y-3 pt-2">
+                    <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 flex items-start space-x-3">
+                      <span className="w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✕</span>
                       <div className="break-keep">
-                        <div className="text-xs font-bold text-rose-300">{t("oldEduTitle", lang)}</div>
-                        <div className="text-[11px] sm:text-xs text-slate-400 mt-0.5">{t("oldEduDesc", lang)}</div>
+                        <div className="text-xs font-bold text-rose-900">{t("oldEduTitle", lang)}</div>
+                        <div className="text-[11px] sm:text-xs text-rose-800 mt-1 font-medium">{t("oldEduDesc", lang)}</div>
                       </div>
                     </div>
 
-                    <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-950/80 border border-emerald-500/30 flex items-start space-x-3">
-                      <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-[10px] sm:text-xs shrink-0 mt-0.5">✓</span>
+                    <div className="p-4 rounded-xl bg-[#f0fdf4] border border-emerald-300 flex items-start space-x-3">
+                      <span className="w-5 h-5 rounded-full bg-[#107c41] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✓</span>
                       <div className="break-keep">
-                        <div className="text-xs font-bold text-emerald-300">{t("newEduTitle", lang)}</div>
-                        <div className="text-[11px] sm:text-xs text-slate-400 mt-0.5">{t("newEduDesc", lang)}</div>
+                        <div className="text-xs font-black text-[#107c41]">{t("newEduTitle", lang)}</div>
+                        <div className="text-[11px] sm:text-xs text-slate-700 mt-1 font-medium">{t("newEduDesc", lang)}</div>
                       </div>
                     </div>
                   </div>
                 </div>
 
                 {/* Priority 2: Before/After Comparison Table */}
-                <div className="p-6 sm:p-8 rounded-3xl bg-slate-950 border border-slate-800 space-y-4 text-center shadow-xl">
-                  <h3 className="font-bold text-white text-sm sm:text-base break-keep">{t("tableHeader", lang)}</h3>
-                  <div className="space-y-2.5 sm:space-y-3 pt-1 text-xs">
-                    <div className="p-3 sm:p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex justify-between items-center break-keep">
-                      <span className="text-slate-400 text-[11px] sm:text-xs">{t("stageCurrent", lang)}</span>
-                      <span className="font-mono font-bold text-rose-400 text-xs sm:text-sm whitespace-nowrap">{t("stageCurrentTime", lang)}</span>
+                <div className="p-6 sm:p-8 rounded-2xl bg-[#f8fafc] border border-slate-200 space-y-4 text-center">
+                  <h3 className="font-extrabold text-[#107c41] text-sm sm:text-base break-keep tracking-wide font-display">
+                    [업무 시간 단축 벤치마크 리포트]
+                  </h3>
+                  <div className="space-y-3 pt-1 text-xs">
+                    <div className="p-3.5 rounded-xl bg-white border border-slate-200 flex justify-between items-center break-keep shadow-sm">
+                      <span className="text-slate-600 font-bold">{t("stageCurrent", lang)}</span>
+                      <span className="font-mono font-black text-rose-600 text-sm whitespace-nowrap">{t("stageCurrentTime", lang)}</span>
                     </div>
-                    <div className="p-3 sm:p-3.5 rounded-xl bg-slate-900 border border-cyan-500/40 flex justify-between items-center break-keep">
-                      <span className="text-cyan-300 font-bold text-[11px] sm:text-xs">{t("stageRibbon", lang)}</span>
-                      <span className="font-mono font-bold text-cyan-400 text-xs sm:text-sm whitespace-nowrap">{t("stageRibbonTime", lang)}</span>
+                    <div className="p-3.5 rounded-xl bg-white border border-slate-200 flex justify-between items-center break-keep shadow-sm">
+                      <span className="text-slate-800 font-bold">{t("stageRibbon", lang)}</span>
+                      <span className="font-mono font-black text-slate-900 text-sm whitespace-nowrap">{t("stageRibbonTime", lang)}</span>
                     </div>
-                    <div className="p-3 sm:p-3.5 rounded-xl bg-slate-900 border border-emerald-500/40 flex justify-between items-center break-keep">
-                      <span className="text-emerald-300 font-bold text-[11px] sm:text-xs">{t("stagePipeline", lang)}</span>
-                      <span className="font-mono font-bold text-emerald-400 text-xs sm:text-sm whitespace-nowrap">{t("stagePipelineTime", lang)}</span>
+                    <div className="p-3.5 rounded-xl bg-[#f0fdf4] border border-[#107c41] flex justify-between items-center break-keep shadow-md shadow-emerald-600/10">
+                      <span className="text-[#107c41] font-black text-xs">{t("stagePipeline", lang)}</span>
+                      <span className="font-mono font-black text-[#107c41] text-sm whitespace-nowrap">{t("stagePipelineTime", lang)}</span>
                     </div>
                   </div>
-                  <p className="text-[10px] sm:text-[11px] text-slate-500 pt-1">{t("tableFooterNote", lang)}</p>
+                  <p className="text-[11px] text-slate-500 font-medium pt-1">{t("tableFooterNote", lang)}</p>
                 </div>
               </div>
+            </div>
+          </section>
 
-              {/* MULTI-TAB INTERACTIVE LIVE DEMO SANDBOX (3 Core Features Showcase) */}
-              <div className="p-6 sm:p-8 rounded-3xl bg-slate-950 border border-cyan-500/40 shadow-2xl space-y-6">
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
-                  <div className="flex items-center space-x-3">
-                    <span className="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-black border border-rose-500/30 flex items-center space-x-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
-                      <span>INTERACTIVE LIVE DEMO</span>
-                    </span>
-                    <h3 className="text-base sm:text-xl font-extrabold text-white">
+          {/* NEW FEATURE: EXCEL TEMPLATE DOWNLOAD HUB & CERTIFICATE SECTION */}
+          <section className="max-w-7xl mx-auto px-4 sm:px-8 py-4">
+            <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[#107c41] via-[#0b5c30] to-[#064e3b] text-white shadow-2xl relative overflow-hidden space-y-8">
+              
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <div className="lg:col-span-8 space-y-4">
+                  <span className="px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-emerald-200 text-xs font-black border border-white/30">
+                    🎁 수강생 전원 100% 무료 제공
+                  </span>
+                  <h3 className="text-2xl sm:text-4xl font-black font-display leading-tight break-keep">
+                    "수강과 동시에 실무에 즉시 쓰는<br />
+                    10대 핵심 엑셀 매크로(.xlsm) 템플릿 팩"
+                  </h3>
+                  <p className="text-xs sm:text-sm text-emerald-100/90 max-w-xl leading-relaxed">
+                    100개 파일 일괄 취합, 1초 PDF 변환, AI 함수 자동화 프롬프트 모음집까지 단 한 번의 수강으로 평생 소장하세요.
+                  </p>
+                </div>
+
+                <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
+                  <button
+                    onClick={() => {
+                      logUserActivityToSupabase("download_template_pack", "Clicked download excel template pack");
+                      alert("🎁 실무 엑셀 10대 자동화 템플릿 팩(.xlsm) 다운로드가 시작되었습니다!");
+                    }}
+                    className="w-full px-6 py-4 rounded-xl bg-white hover:bg-emerald-50 text-[#107c41] font-black text-sm text-center cursor-pointer shadow-lg transition-transform hover:scale-105"
+                  >
+                    📥 템플릿 팩 무료 다운로드 ➔
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      logUserActivityToSupabase("view_certificate", "Clicked certificate preview modal");
+                      alert("📜 WorkFree Class 10강 정주행 수료 시 '공식 엑셀 AI 자동화 마스터 수료증'이 발급됩니다!");
+                    }}
+                    className="w-full px-6 py-3.5 rounded-xl bg-emerald-900/60 hover:bg-emerald-900/90 text-white font-bold text-xs text-center cursor-pointer border border-emerald-300/40 transition-colors"
+                  >
+                    📜 공식 수료증 미리보기
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* TEKKI SIGNATURE VIBRANT SOLID LIME GREEN BOTTOM BLOCK */}
+          {/* FLOATING KAKAO 1:1 LIVE SUPPORT BUTTON (Exact 2.png Match) */}
+          <div className="fixed bottom-6 right-6 z-[99]">
+            <button
+              onClick={() => {
+                logUserActivityToSupabase("click_kakao_support", "Clicked Kakao 1:1 Support button");
+                alert("💬 카카오톡 1:1 실시간 상담 채팅창으로 이동합니다!");
+              }}
+              className="px-5 py-3.5 rounded-full kakao-btn-yellow text-slate-950 font-black text-xs sm:text-sm flex items-center space-x-2 shadow-2xl cursor-pointer hover:scale-105 transition-transform"
+            >
+              <span>💬 카톡 1:1 실시간 문의</span>
+              <span className="text-base">↗</span>
+            </button>
+          </div>
+
+          {/* MULTI-TAB INTERACTIVE LIVE DEMO SANDBOX (Microsoft Excel Emerald Green Theme) */}
+          <section className="py-10 max-w-6xl mx-auto px-4 sm:px-8">
+            <div className="excel-card p-6 sm:p-8 bg-white border border-slate-200 shadow-md space-y-6">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                  <div className="space-y-1">
+                    <div className="flex items-center space-x-2">
+                      <span className="bg-[#107c41] text-white px-3 py-1 text-xs font-extrabold tracking-wide uppercase">
+                        INTERACTIVE LIVE DEMO
+                      </span>
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-black text-slate-900 font-display">
                       {t("demoTitle", lang)}
                     </h3>
                   </div>
-                  <span className="text-xs text-cyan-400 font-mono font-bold">{t("demoClickHint", lang)}</span>
+                  <span className="text-xs text-[#107c41] font-extrabold bg-[#f0fdf4] px-3 py-1 rounded border border-emerald-200">
+                    👉👉 직접 버튼을 눌러보세요!
+                  </span>
                 </div>
 
                 {/* Tab Switcher Buttons */}
-                <div className="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-slate-900 border border-slate-800">
+                <div className="flex flex-wrap gap-2 p-1.5 rounded-xl bg-slate-100 border border-slate-200">
                   <button
                     onClick={() => setActiveDemoTab("pdfExport")}
-                    className={`flex-1 min-w-[160px] py-3 px-4 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-2 ${
+                    className={`flex-1 min-w-[160px] py-2.5 px-4 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-2 ${
                       activeDemoTab === "pdfExport"
-                        ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-black shadow-lg shadow-cyan-500/20"
-                        : "bg-slate-950 text-slate-300 hover:bg-slate-800 hover:text-white"
+                        ? "excel-btn-primary font-black shadow-sm"
+                        : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200"
                     }`}
                   >
-                    <span>{t("tabPdfExport", lang)}</span>
+                    <span>📄 시트 100개 PDF 자동 내보내기</span>
                   </button>
                   <button
                     onClick={() => setActiveDemoTab("fileOpen")}
-                    className={`flex-1 min-w-[160px] py-3 px-4 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-2 ${
+                    className={`flex-1 min-w-[160px] py-2.5 px-4 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-2 ${
                       activeDemoTab === "fileOpen"
-                        ? "bg-gradient-to-r from-yellow-400 to-amber-500 text-slate-950 font-black shadow-lg shadow-yellow-500/20"
-                        : "bg-slate-950 text-slate-300 hover:bg-slate-800 hover:text-white"
+                        ? "excel-btn-primary font-black shadow-sm"
+                        : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200"
                     }`}
                   >
-                    <span>{t("tabFileOpen", lang)}</span>
+                    <span>📂 10개 지점 엑셀 파일 열기</span>
                   </button>
                   <button
                     onClick={() => setActiveDemoTab("aggregate")}
-                    className={`flex-1 min-w-[160px] py-3 px-4 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-2 ${
+                    className={`flex-1 min-w-[160px] py-2.5 px-4 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center space-x-2 ${
                       activeDemoTab === "aggregate"
-                        ? "bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 font-black shadow-lg shadow-emerald-500/20"
-                        : "bg-slate-950 text-slate-300 hover:bg-slate-800 hover:text-white"
+                        ? "excel-btn-primary font-black shadow-sm"
+                        : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200"
                     }`}
                   >
-                    <span>{t("tabAggregate", lang)}</span>
+                    <span>📊 만기 월별·통화별 매출 합산</span>
                   </button>
                 </div>
 
                 {/* TAB 1: 100 PDF Export Demo */}
                 {activeDemoTab === "pdfExport" && (
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center animate-fadeIn">
-                    <div className="lg:col-span-8 rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3 shadow-inner">
-                      <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 border-b border-slate-800 pb-2">
+                    <div className="lg:col-span-8 rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-3 shadow-inner font-mono text-xs">
+                      <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                         <div className="flex items-center space-x-1.5">
                           <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
                           <span className="w-2.5 h-2.5 rounded-full bg-yellow-500 inline-block"></span>
                           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
                           <span className="text-slate-200 font-bold ml-1">Microsoft Excel - [다중시트_PDF_저장.xlsm]</span>
                         </div>
-                        <span className="text-cyan-400 font-bold">Demo #1 (3s)</span>
+                        <span className="text-emerald-400 font-bold">Demo #1 (3s)</span>
                       </div>
 
-                      <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-cyan-500/30">
-                        <div className="flex items-center space-x-2">
-                          <button
-                            onClick={() => setDemoSavedCount(0)}
-                            className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-xs shadow-md shadow-cyan-500/20 flex items-center space-x-1 ring-2 ring-cyan-300 cursor-pointer active:scale-95"
-                          >
-                            <span>⚡ 1-Click PDF 일괄 저장 (다시 실행)</span>
-                          </button>
-                        </div>
+                      <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-emerald-500/30">
+                        <button
+                          onClick={() => setDemoSavedCount(0)}
+                          className="px-3.5 py-2 rounded-lg excel-btn-primary font-bold text-xs shadow-md cursor-pointer active:scale-95"
+                        >
+                          <span>⚡ 1-Click PDF 일괄 저장 (다시 실행)</span>
+                        </button>
                         <div className="font-mono text-xs font-bold text-emerald-400">
                           저장 완료: <span className="text-white text-sm font-black">{demoSavedCount}</span> / 100개
                         </div>
                       </div>
 
-                      <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                      <div className="p-3.5 rounded-lg bg-slate-900 border border-slate-800 space-y-2">
                         <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
                           <span>📂 C:\WorkFree_Export\2026_Invoices\</span>
                           <span className="text-emerald-400 font-bold">{demoSavedCount >= 100 ? "✓ 100개 완료 (0.8s)" : "자동 처리 중..."}</span>
                         </div>
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-mono text-[10px]">
                           {Array.from({ length: Math.min(demoSavedCount, 12) }).map((_, idx) => (
-                            <div key={idx} className="p-1.5 rounded bg-slate-900 border border-emerald-500/40 text-emerald-300 flex items-center space-x-1 truncate">
+                            <div key={idx} className="p-1.5 rounded bg-slate-950 border border-emerald-500/40 text-emerald-300 flex items-center space-x-1 truncate">
                               <span className="text-rose-400">📄</span>
                               <span className="truncate">거래처_{(idx + 1).toString().padStart(3, '0')}.pdf</span>
                             </div>
@@ -1394,12 +1642,12 @@ export default function Home() {
                       </div>
                     </div>
 
-                    <div className="lg:col-span-4 space-y-3 text-slate-300 text-xs leading-relaxed break-keep bg-slate-900/60 p-5 rounded-2xl border border-slate-800">
-                      <div className="text-cyan-400 font-bold text-sm">💡 09~10강 일괄 저장 데모</div>
-                      <p>
-                        반복적으로 개별 시트마다 PDF 저장 버튼 누르고 파일명 바꾸던 600분 노가다를 단 <strong className="text-white">0.8초 만에 100개 완료</strong>합니다.
+                    <div className="lg:col-span-4 space-y-3 text-slate-700 text-xs leading-relaxed break-keep bg-[#f0fdf4] p-5 rounded-xl border border-emerald-300">
+                      <div className="text-[#107c41] font-black text-sm">💡 09~10강 일괄 저장 데모</div>
+                      <p className="font-medium">
+                        반복적으로 개별 시트마다 PDF 저장 버튼 누르고 파일명 바꾸던 600분 노가다를 단 <strong className="text-slate-900 font-black">0.8초 만에 100개 완료</strong>합니다.
                       </p>
-                      <div className="p-3 rounded-xl bg-cyan-950/40 border border-cyan-500/30 text-cyan-200 font-semibold text-[11px]">
+                      <div className="p-3 rounded-lg bg-white border border-emerald-200 text-[#107c41] font-extrabold text-[11px]">
                         내 엑셀 리본 메뉴 상단에 커스텀 버튼으로 평생 연동됩니다.
                       </div>
                     </div>
@@ -1409,7 +1657,7 @@ export default function Home() {
                 {/* TAB 2: File Open Demo (02강) */}
                 {activeDemoTab === "fileOpen" && (
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center animate-fadeIn">
-                    <div className="lg:col-span-8 rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3 shadow-inner">
+                    <div className="lg:col-span-8 rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-3 shadow-inner font-mono text-xs">
                       <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 border-b border-slate-800 pb-2">
                         <div className="flex items-center space-x-1.5">
                           <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
@@ -1417,11 +1665,10 @@ export default function Home() {
                           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
                           <span className="text-slate-200 font-bold ml-1">Microsoft Excel Ribbon Menu Bar</span>
                         </div>
-                        <span className="text-yellow-400 font-bold">Demo #2 (02강)</span>
+                        <span className="text-emerald-400 font-bold">Demo #2 (02강)</span>
                       </div>
 
-                      {/* Simulated Ribbon Button */}
-                      <div className="p-3 rounded-xl bg-slate-950 border border-yellow-500/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                      <div className="p-3 rounded-lg bg-slate-900 border border-emerald-500/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                         <div className="space-y-1">
                           <div className="text-[10px] text-slate-400 font-mono">엑셀 상단 리본 메뉴 등록 커스텀 버튼:</div>
                           <button
@@ -1429,7 +1676,7 @@ export default function Home() {
                               setFileOpenStatus(true);
                               setTimeout(() => setFileOpenStatus(false), 3000);
                             }}
-                            className="px-4 py-2 rounded-xl bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:from-yellow-300 hover:to-amber-400 text-slate-950 font-black text-xs shadow-lg shadow-yellow-500/20 flex items-center space-x-2 cursor-pointer active:scale-95 ring-2 ring-yellow-300"
+                            className="px-4 py-2 rounded-lg excel-btn-primary font-bold text-xs shadow-md cursor-pointer active:scale-95"
                           >
                             <span>📁 [시도 때도 없이 확인하는] 2026_전사_핵심_통합실적보고서.xlsx 즉시 열기 (클릭!)</span>
                           </button>
@@ -1439,30 +1686,29 @@ export default function Home() {
                         </div>
                       </div>
 
-                      {/* File Open Result Window */}
-                      <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2 font-mono">
+                      <div className="p-4 rounded-lg bg-slate-900 border border-slate-800 space-y-2 font-mono">
                         <div className="text-[11px] text-slate-400 leading-normal break-all">
-                          📂 Target Path: <span className="text-cyan-300">C:\Users\Office\WorkFree\Documents\2026_전사_통합_업무데이터\01_본사_집계폴더\02_월간실적\최종수정본\2026_전사_핵심_통합실적보고서_최종_V3.xlsx</span>
+                          📂 Target Path: <span className="text-emerald-400">C:\Users\Office\WorkFree\Documents\2026_전사_통합_업무데이터\01_본사_집계폴더\02_월간실적\최종수정본\2026_전사_핵심_통합실적보고서_최종_V3.xlsx</span>
                         </div>
                         {fileOpenStatus ? (
-                          <div className="p-3 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center space-x-2 animate-bounce">
+                          <div className="p-3 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center space-x-2 animate-pulse">
                             <span>✅ 시도 때도 없이 열어봐야 하는 7단계 깊은 경로의 핵심 업무 파일이 0.1초 만에 즉시 열렸습니다!</span>
                           </div>
                         ) : (
-                          <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 text-xs">
+                          <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-slate-400 text-xs">
                             ▶ 이 길고 복잡한 폴더 경로, 매번 찾아 들어가느라 스트레스받으셨나요? 버튼 1번으로 0.1초 만에 열어드립니다.
                           </div>
                         )}
                       </div>
                     </div>
 
-                    <div className="lg:col-span-4 space-y-3 text-slate-300 text-xs leading-relaxed break-keep bg-slate-900/60 p-5 rounded-2xl border border-slate-800">
-                      <div className="text-yellow-400 font-bold text-sm">💡 02강 파일 즉시 오픈 데모</div>
-                      <p>
-                        &quot;이 길고 복잡한 7단계 폴더 경로(<strong className="text-amber-300 font-mono text-[11px]">문서 ➔ 전사통합 ➔ 01집계 ➔ 02월간실적 ➔ 최종수정본</strong>), 이걸 매번 클릭해서 들어가셨나요?&quot;
+                    <div className="lg:col-span-4 space-y-3 text-slate-700 text-xs leading-relaxed break-keep bg-[#f0fdf4] p-5 rounded-xl border border-emerald-300">
+                      <div className="text-[#107c41] font-black text-sm">💡 02강 파일 즉시 오픈 데모</div>
+                      <p className="font-medium">
+                        "이 길고 복잡한 7단계 폴더 경로(<strong className="text-emerald-800 font-mono text-[11px]">문서 ➔ 전사통합 ➔ 01집계 ➔ 02월간실적 ➔ 최종수정본</strong>), 이걸 매번 클릭해서 들어가셨나요?"
                       </p>
-                      <p>
-                        출근해서 퇴근할 때까지 <strong className="text-white">시도 때도 없이 열어서 확인해야 하는 핵심 업무 파일</strong>, 이제 엑셀 상단 리본 메뉴 버튼 1번으로 0.1초 만에 즉시 열어보세요!
+                      <p className="font-medium">
+                        출근해서 퇴근할 때까지 <strong className="text-slate-900 font-black">시도 때도 없이 열어서 확인해야 하는 핵심 업무 파일</strong>, 이제 엑셀 상단 리본 메뉴 버튼 1번으로 0.1초 만에 즉시 열어보세요!
                       </p>
                     </div>
                   </div>
@@ -1471,7 +1717,7 @@ export default function Home() {
                 {/* TAB 3: Amount Aggregation Demo (04~05강) */}
                 {activeDemoTab === "aggregate" && (
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center animate-fadeIn">
-                    <div className="lg:col-span-8 rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3 shadow-inner">
+                    <div className="lg:col-span-8 rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-3 shadow-inner font-mono text-xs">
                       <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 border-b border-slate-800 pb-2">
                         <div className="flex items-center space-x-1.5">
                           <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
@@ -1482,40 +1728,39 @@ export default function Home() {
                         <span className="text-emerald-400 font-bold">Demo #3 (04-05강)</span>
                       </div>
 
-                      <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-950 border border-emerald-500/30">
+                      <div className="flex items-center justify-between p-2.5 rounded-lg bg-slate-900 border border-emerald-500/30">
                         <button
                           onClick={() => {
                             setIsAggregating(true);
                             setTimeout(() => setIsAggregating(false), 600);
                           }}
-                          className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20 flex items-center space-x-2 cursor-pointer active:scale-95 ring-2 ring-emerald-300"
+                          className="px-4 py-2 rounded-lg excel-btn-primary font-bold text-xs shadow-md cursor-pointer active:scale-95"
                         >
                           <span>⚡ 1,000건 로우 데이터 ➔ 월별/통화별 합산표 즉시 생성 (클릭!)</span>
                         </button>
                         <span className="text-xs font-mono text-emerald-400 font-bold">0.3초 집계</span>
                       </div>
 
-                      {/* Raw vs Aggregated Result Grid */}
-                      <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-3 font-mono text-xs">
+                      <div className="p-3.5 rounded-lg bg-slate-900 border border-slate-800 space-y-3 font-mono text-xs">
                         {isAggregating ? (
-                          <div className="py-6 text-center text-cyan-300 font-bold animate-pulse">
+                          <div className="py-6 text-center text-emerald-300 font-bold animate-pulse">
                             ⚙️ AI VBA 매크로가 1,000개 로우 데이터의 만기일, 통화(USD/EUR/KRW), 금액 열을 분석 중...
                           </div>
                         ) : (
                           <div className="space-y-2">
                             <div className="text-[11px] text-slate-400 font-bold">📊 생성 완료된 월별·통화별 자동 합산 요약표:</div>
                             <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
-                              <div className="p-2.5 rounded-lg bg-slate-900 border border-cyan-500/40">
+                              <div className="p-2.5 rounded-lg bg-slate-950 border border-emerald-500/40">
                                 <div className="text-slate-400 text-[10px]">USD (달러) 합계</div>
-                                <div className="text-cyan-300 font-black text-sm">$450,000</div>
+                                <div className="text-emerald-300 font-black text-sm">$450,000</div>
                               </div>
-                              <div className="p-2.5 rounded-lg bg-slate-900 border border-purple-500/40">
+                              <div className="p-2.5 rounded-lg bg-slate-950 border border-emerald-500/40">
                                 <div className="text-slate-400 text-[10px]">EUR (유로) 합계</div>
-                                <div className="text-purple-300 font-black text-sm">€180,000</div>
+                                <div className="text-emerald-300 font-black text-sm">€180,000</div>
                               </div>
-                              <div className="p-2.5 rounded-lg bg-slate-900 border border-amber-500/40">
+                              <div className="p-2.5 rounded-lg bg-slate-950 border border-emerald-500/40">
                                 <div className="text-slate-400 text-[10px]">KRW (원화) 합계</div>
-                                <div className="text-amber-300 font-black text-sm">₩350,000,000</div>
+                                <div className="text-emerald-300 font-black text-sm">₩350,000,000</div>
                               </div>
                             </div>
                           </div>
@@ -1523,271 +1768,275 @@ export default function Home() {
                       </div>
                     </div>
 
-                    <div className="lg:col-span-4 space-y-3 text-slate-300 text-xs leading-relaxed break-keep bg-slate-900/60 p-5 rounded-2xl border border-slate-800">
-                      <div className="text-emerald-400 font-bold text-sm">💡 04~05강 금액 집계 데모</div>
-                      <p>
-                        서로 다른 통화와 만기일이 섞여 있는 로우 데이터를 손으로 피벗 테이블 만들고 함수 필터링하던 업무를 <strong className="text-white">버튼 단 1번 클릭 0.3초</strong>로 자동 집계합니다.
+                    <div className="lg:col-span-4 space-y-3 text-slate-700 text-xs leading-relaxed break-keep bg-[#f0fdf4] p-5 rounded-xl border border-emerald-300">
+                      <div className="text-[#107c41] font-black text-sm">💡 04~05강 금액 집계 데모</div>
+                      <p className="font-medium">
+                        서로 다른 통화와 만기일이 섞여 있는 로우 데이터를 손으로 피벗 테이블 만들고 함수 필터링하던 업무를 <strong className="text-slate-900 font-black">버튼 단 1번 클릭 0.3초</strong>로 자동 집계합니다.
                       </p>
                     </div>
                   </div>
                 )}
               </div>
-            </div>
           </section>
 
-          {/* REAL KARROT MARKET REVIEWS SECTION (#reviews) */}
-          <section id="reviews" className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8 scroll-mt-20 py-8">
-            <div className="text-center space-y-3 break-keep">
-              <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-orange-500/10 text-orange-400 text-xs font-black border border-orange-500/30">
-                <span className="text-sm">🥕</span>
-                <span>{t("reviewsBadge", lang)}</span>
+          {/* REAL KARROT MARKET REVIEWS SECTION (#reviews - Microsoft Excel Emerald Green Theme) */}
+          <section id="reviews" className="max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-6 scroll-mt-20">
+            <div className="text-center space-y-2 break-keep">
+              <div className="flex justify-center">
+                <div className="bg-[#107c41] text-white px-3.5 py-1 text-xs font-extrabold tracking-wide uppercase">
+                  🥕🥕 당근마켓 100% 찐 수강생 내돈내산 검증 후기
+                </div>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-white">
-                {t("reviewsTitle", lang)}
+              <h2 className="text-2xl sm:text-4xl font-black text-slate-900 font-display">
+                "VBA 몰랐는데 다음 날 회사에서 바로 썼습니다!"
               </h2>
-              <p className="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
-                {t("reviewsSub", lang)}
+              <p className="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto font-medium">
+                당근마켓 이웃 수강생분들이 직접 남겨주신 솔직 100% 실시간 수강 평가입니다. (평점 ★ 5.0 만점)
               </p>
             </div>
 
-            {/* Review Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {/* Review Card 1 */}
-              <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 hover:border-orange-500/40 transition-all space-y-4 shadow-xl flex flex-col justify-between">
+            {/* Review Cards Grid - Clean 5 Reviews */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              
+              {/* Review Card 1 (Alan) */}
+              <div className="excel-card p-5 bg-white space-y-3.5 flex flex-col justify-between border border-slate-200 hover:border-[#107c41] transition-all">
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-2">
-                      <div className="w-9 h-9 rounded-full bg-gradient-to-r from-orange-400 to-amber-500 flex items-center justify-center font-bold text-slate-950 text-xs">
+                  <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                    <div className="flex items-center space-x-2.5">
+                      <div className="w-9 h-9 rounded-full bg-orange-500 text-white font-bold flex items-center justify-center text-xs shadow-sm">
                         Alan
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-white">AlanR***</div>
-                        <div className="text-[10px] text-slate-400">{lang === "en" ? "Verified Professional" : "군자동 · 당근 인증 3일 전"}</div>
+                        <div className="text-xs font-extrabold text-slate-900">AlanR***</div>
+                        <div className="text-[10px] text-slate-500 font-medium">군자동 · 당근 인증 3일 전</div>
                       </div>
                     </div>
-                    <span className="text-amber-400 font-bold text-xs">★★★★★ 5.0</span>
+                    <span className="text-amber-500 font-black text-xs">★★★★★ 5.0</span>
                   </div>
 
-                  <div className="flex flex-wrap gap-1">
-                    <span className="px-2 py-0.5 rounded bg-orange-500/20 text-orange-300 text-[10px] font-semibold border border-orange-500/30">{lang === "en" ? "#Highly Recommended" : "#비개발자 강추"}</span>
-                    <span className="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-semibold border border-cyan-500/30">{lang === "en" ? "#Natural Language VBA" : "#자연어VBA생성"}</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    <span className="px-2 py-0.5 rounded bg-[#f0fdf4] text-[#107c41] text-[10px] font-bold border border-emerald-200">#비개발자 강추</span>
+                    <span className="px-2 py-0.5 rounded bg-[#f0fdf4] text-[#107c41] text-[10px] font-bold border border-emerald-200">#자연어VBA생성</span>
                   </div>
 
-                  <p className="text-xs text-slate-300 leading-relaxed font-normal">
-                    {lang === "en"
-                      ? '"I realized that even non-developers can automate work with AI! Being able to generate VBA code using plain natural language and fix errors with AI allowed me to get started easily without pressure."'
-                      : '"VBA를 몰라도 실무 자동화에 충분히 도전할 수 있는 시대가 왔다는 걸 느꼈습니다. 생성형 AI를 활용해 자연어만으로 VBA 코드를 만들고 오류 수정까지 진행할 수 있어 비개발자도 부담 없이 시작할 수 있었습니다."'}
+                  <p className="text-xs text-slate-700 leading-relaxed font-medium">
+                    "VBA를 몰라도 실무 자동화에 충분히 도전할 수 있는 시대가 왔다는 걸 느꼈습니다. 생성형 AI를 활용해 자연어만으로 VBA 코드를 만들고 오류 수정까지 진행할 수 있어 비개발자도 부담 없이 시작할 수 있었습니다."
                   </p>
                 </div>
               </div>
 
-              {/* Review Card 2 */}
-              <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 hover:border-orange-500/40 transition-all space-y-4 shadow-xl flex flex-col justify-between">
+              {/* Review Card 2 (Mona) */}
+              <div className="excel-card p-5 bg-white space-y-3.5 flex flex-col justify-between border border-slate-200 hover:border-[#107c41] transition-all">
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-2">
-                      <div className="w-9 h-9 rounded-full bg-gradient-to-r from-orange-400 to-amber-500 flex items-center justify-center font-bold text-slate-950 text-xs">
+                  <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                    <div className="flex items-center space-x-2.5">
+                      <div className="w-9 h-9 rounded-full bg-orange-500 text-white font-bold flex items-center justify-center text-xs shadow-sm">
                         Mona
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-white">Mona*za</div>
-                        <div className="text-[10px] text-slate-400">{lang === "en" ? "Verified Professional" : "잠실6동 · 당근 인증 1일 전"}</div>
+                        <div className="text-xs font-extrabold text-slate-900">Mona*za</div>
+                        <div className="text-[10px] text-slate-500 font-medium">잠실6동 · 당근 인증 1일 전</div>
                       </div>
                     </div>
-                    <span className="text-amber-400 font-bold text-xs">★★★★★ 5.0</span>
+                    <span className="text-amber-500 font-black text-xs">★★★★★ 5.0</span>
                   </div>
 
-                  <div className="flex flex-wrap gap-1">
-                    <span className="px-2 py-0.5 rounded bg-yellow-500/20 text-yellow-300 text-[10px] font-semibold border border-yellow-500/30">{lang === "en" ? "#Build Custom Ribbon" : "#내리본만들기"}</span>
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold border border-emerald-500/30">{lang === "en" ? "#Applied Next Day" : "#회사서복습연습"}</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    <span className="px-2 py-0.5 rounded bg-[#f0fdf4] text-[#107c41] text-[10px] font-bold border border-emerald-200">#내리본만들기</span>
+                    <span className="px-2 py-0.5 rounded bg-[#f0fdf4] text-[#107c41] text-[10px] font-bold border border-emerald-200">#회사서복습연습</span>
                   </div>
 
-                  <p className="text-xs text-slate-300 leading-relaxed font-normal">
-                    {lang === "en"
-                      ? '"The instructor explains everything so kindly with hands-on practice. Using AI made creating macros way easier than expected, and building my own Excel Ribbon menu was impressive!"'
-                      : '"강사님 설명이 정말 친절하고 실습 위주라 지루하지 않았습니다. AI를 이용하니까 생각보다 훨씬 쉽게 매크로를 만들 수 있었고, 내 리본을 만든다는게 인상깊었습니다. 실무자분들께 추천합니다."'}
+                  <p className="text-xs text-slate-700 leading-relaxed font-medium">
+                    "강사님 설명이 정말 친절하고 실습 위주라 지루하지 않았습니다. AI를 이용하니까 생각보다 훨씬 쉽게 매크로를 만들 수 있었고, 내 리본을 만든다는게 인상깊었습니다. 실무자분들께 추천합니다."
                   </p>
                 </div>
               </div>
 
-              {/* Review Card 3 */}
-              <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 hover:border-orange-500/40 transition-all space-y-4 shadow-xl flex flex-col justify-between">
+              {/* Review Card 3 (Ana) */}
+              <div className="excel-card p-5 bg-white space-y-3.5 flex flex-col justify-between border border-slate-200 hover:border-[#107c41] transition-all">
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-2">
-                      <div className="w-9 h-9 rounded-full bg-gradient-to-r from-orange-400 to-amber-500 flex items-center justify-center font-bold text-slate-950 text-xs">
+                  <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                    <div className="flex items-center space-x-2.5">
+                      <div className="w-9 h-9 rounded-full bg-orange-500 text-white font-bold flex items-center justify-center text-xs shadow-sm">
                         Ana
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-white">Ana**</div>
-                        <div className="text-[10px] text-slate-400">{lang === "en" ? "Verified Professional" : "중곡동 · 당근 인증 4일 전"}</div>
+                        <div className="text-xs font-extrabold text-slate-900">Ana**</div>
+                        <div className="text-[10px] text-slate-500 font-medium">중곡동 · 당근 인증 4일 전</div>
                       </div>
                     </div>
-                    <span className="text-amber-400 font-bold text-xs">★★★★★ 5.0</span>
+                    <span className="text-amber-500 font-black text-xs">★★★★★ 5.0</span>
                   </div>
 
-                  <div className="flex flex-wrap gap-1">
-                    <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-semibold border border-rose-500/30">{lang === "en" ? "#No More Overtime" : "#야근탈출"}</span>
-                    <span className="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-semibold border border-cyan-500/30">{lang === "en" ? "#Instant Work Automation" : "#다음날즉시적용"}</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    <span className="px-2 py-0.5 rounded bg-[#f0fdf4] text-[#107c41] text-[10px] font-bold border border-emerald-200">#야근탈출</span>
+                    <span className="px-2 py-0.5 rounded bg-[#f0fdf4] text-[#107c41] text-[10px] font-bold border border-emerald-200">#다음날즉시적용</span>
                   </div>
 
-                  <p className="text-xs text-slate-300 leading-relaxed font-normal">
-                    {lang === "en"
-                      ? '"I used to work late because of repetitive Excel tasks, but right after taking this class, I automated my daily work. Creating macros with AI and executing them with 1 click is amazing!"'
-                      : '"엑셀 반복 업무 때문에 야근이 많았는데, 강의 듣고 바로 다음 날 제 업무를 자동화할 수 있을 거 같아요. VBA를 전혀 몰랐는데도 AI를 활용해서 매크로를 만들고 버튼 한 번으로 실행되니 신기합니다!"'}
+                  <p className="text-xs text-slate-700 leading-relaxed font-medium">
+                    "엑셀 반복 업무 때문에 야근이 많았는데, 강의 듣고 바로 다음 날 제 업무를 자동화할 수 있을 거 같아요. VBA를 전혀 몰랐는데도 AI를 활용해서 매크로를 만들고 버튼 한 번으로 실행되니 신기합니다!"
                   </p>
                 </div>
               </div>
 
-              {/* Review Card 4 */}
-              <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 hover:border-orange-500/40 transition-all space-y-4 shadow-xl flex flex-col justify-between">
+              {/* Review Card 4 (John) */}
+              <div className="excel-card p-5 bg-white space-y-3.5 flex flex-col justify-between border border-slate-200 hover:border-[#107c41] transition-all">
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-2">
-                      <div className="w-9 h-9 rounded-full bg-gradient-to-r from-orange-400 to-amber-500 flex items-center justify-center font-bold text-slate-950 text-xs">
+                  <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                    <div className="flex items-center space-x-2.5">
+                      <div className="w-9 h-9 rounded-full bg-orange-500 text-white font-bold flex items-center justify-center text-xs shadow-sm">
                         John
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-white">Good**</div>
-                        <div className="text-[10px] text-slate-400">{lang === "en" ? "Verified Professional" : "잠실7동 · 당근 인증 13회"}</div>
+                        <div className="text-xs font-extrabold text-slate-900">Good**</div>
+                        <div className="text-[10px] text-slate-500 font-medium">잠실7동 · 당근 인증 13회</div>
                       </div>
                     </div>
-                    <span className="text-amber-400 font-bold text-xs">★★★★★ 5.0</span>
+                    <span className="text-amber-500 font-black text-xs">★★★★★ 5.0</span>
                   </div>
 
-                  <div className="flex flex-wrap gap-1">
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold border border-emerald-500/30">{lang === "en" ? "#Custom Work Solution" : "#실무커스터마이징"}</span>
-                    <span className="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-semibold border border-purple-500/30">{lang === "en" ? "#Used in Real Company" : "#실제회사사용"}</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    <span className="px-2 py-0.5 rounded bg-[#f0fdf4] text-[#107c41] text-[10px] font-bold border border-emerald-200">#실무커스터마이징</span>
+                    <span className="px-2 py-0.5 rounded bg-[#f0fdf4] text-[#107c41] text-[10px] font-bold border border-emerald-200">#실제회사사용</span>
                   </div>
 
-                  <p className="text-xs text-slate-300 leading-relaxed font-normal">
-                    {lang === "en"
-                      ? '"Instead of just learning syntax, I learned how to automate my exact work tasks. I customized real work examples and have been using them at my company every day!"'
-                      : '"단순히 VBA 문법을 배우는 수업이 아니라 제 업무를 자동화하는 방법을 배웠습니다. 실무 예제로 연습해서 바로 제 업무에 커스터마이징했고, 다음 날부터 실제 회사에서 사용하고 있습니다."'}
+                  <p className="text-xs text-slate-700 leading-relaxed font-medium">
+                    "단순히 VBA 문법을 배우는 수업이 아니라 제 업무를 자동화하는 방법을 배웠습니다. 실무 예제로 연습해서 바로 제 업무에 커스터마이징했고, 다음 날부터 실제 회사에서 사용하고 있습니다."
                   </p>
                 </div>
               </div>
 
-              {/* Review Card 5 */}
-              <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 hover:border-orange-500/40 transition-all space-y-4 shadow-xl flex flex-col justify-between">
+              {/* Review Card 5 (Hyang) */}
+              <div className="excel-card p-5 bg-white space-y-3.5 flex flex-col justify-between border border-slate-200 hover:border-[#107c41] transition-all">
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-2">
-                      <div className="w-9 h-9 rounded-full bg-gradient-to-r from-orange-400 to-amber-500 flex items-center justify-center font-bold text-slate-950 text-xs">
+                  <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                    <div className="flex items-center space-x-2.5">
+                      <div className="w-9 h-9 rounded-full bg-orange-500 text-white font-bold flex items-center justify-center text-xs shadow-sm">
                         Hyang
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-white">Hyang*</div>
-                        <div className="text-[10px] text-slate-400">{lang === "en" ? "Verified Professional" : "잠실7동 · 당근 인증 최신"}</div>
+                        <div className="text-xs font-extrabold text-slate-900">Hyang*</div>
+                        <div className="text-[10px] text-slate-500 font-medium">잠실7동 · 당근 인증 최신</div>
                       </div>
                     </div>
-                    <span className="text-amber-400 font-bold text-xs">★★★★★ 5.0</span>
+                    <span className="text-amber-500 font-black text-xs">★★★★★ 5.0</span>
                   </div>
 
-                  <div className="flex flex-wrap gap-1">
-                    <span className="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-semibold border border-cyan-500/30">{lang === "en" ? "#New Automation Concept" : "#신개념자동화"}</span>
-                    <span className="px-2 py-0.5 rounded bg-yellow-500/20 text-yellow-300 text-[10px] font-semibold border border-yellow-500/30">{lang === "en" ? "#Easy Explanation" : "#이해하기쉬운설명"}</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    <span className="px-2 py-0.5 rounded bg-[#f0fdf4] text-[#107c41] text-[10px] font-bold border border-emerald-200">#신개념자동화</span>
+                    <span className="px-2 py-0.5 rounded bg-[#f0fdf4] text-[#107c41] text-[10px] font-bold border border-emerald-200">#이해하기쉬운설명</span>
                   </div>
 
-                  <p className="text-xs text-slate-300 leading-relaxed font-normal">
-                    {lang === "en"
-                      ? '"I never knew such a method existed. It helped my daily work immensely!"'
-                      : '"이런 방법이 있는지 처음 알았어요 너무 도움이 됐습니다"'}
+                  <p className="text-xs text-slate-700 leading-relaxed font-medium">
+                    "이런 방법이 있는지 처음 알았어요 너무 도움이 됐습니다"
                   </p>
                 </div>
               </div>
+
             </div>
 
-            {/* Direct Karrot Profile Link Banner */}
-            <div className="p-6 rounded-3xl bg-gradient-to-r from-orange-500/20 via-amber-500/15 to-orange-500/20 border border-orange-500/40 text-center space-y-4 shadow-2xl">
-              <div className="space-y-1">
-                <div className="text-base font-extrabold text-white">
-                  🥕 당근마켓 강사 프로필에서 수강생 100% 찐 평점과 후기를 직접 확인하세요!
+            {/* Direct Karrot Profile Link Banner (Official Karrot Orange Theme) */}
+            <div className="excel-card p-6 sm:p-8 bg-[#fff7ed] border-2 border-[#ff6f0f]/40 text-center space-y-4 shadow-sm">
+              <div className="space-y-1.5">
+                <div className="text-base sm:text-lg font-black text-slate-900">
+                  🥕🥕 당근마켓 강사 프로필에서 수강생 100% 찐 평점과 후기를 직접 확인하세요!
                 </div>
-                <p className="text-xs text-slate-300">
+                <p className="text-xs sm:text-sm text-slate-600 font-medium">
                   당근마켓 공식 이웃 인증 수강생들의 후기가 실시간으로 업데이트됩니다.
                 </p>
               </div>
 
-              <a
-                href="https://jobs.kr.karrotmarket.com/shared/profiles/6a5888b11b54fcb878ff3b65"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center space-x-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-400 hover:to-amber-500 text-white font-extrabold text-sm shadow-xl shadow-orange-500/30 transition-all active:scale-95 cursor-pointer"
-              >
-                <span>🥕 당근마켓 수강생 실제 후기 전체 보러가기 (프로필 연동) ↗</span>
-              </a>
+              <div className="pt-1">
+                <a
+                  href="https://jobs.kr.karrotmarket.com/shared/profiles/6a5888b11b54fcb878ff3b65"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center space-x-2 px-8 py-4 rounded-xl bg-[#ff6f0f] hover:bg-[#e85e00] text-white font-black text-sm sm:text-base cursor-pointer shadow-xl transition-all hover:scale-105 active:scale-95"
+                >
+                  <span>🥕 당근마켓 수강생 실제 후기 전체 보러가기 (프로필 연동) ↗</span>
+                </a>
+              </div>
             </div>
           </section>
 
-          {/* NOMAD FEATURED COURSES SECTION (Mobile Optimized) */}
-          <section className="bg-slate-900/90 py-12 sm:py-16 border-y border-slate-800">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
-              <div className="text-center space-y-1.5 sm:space-y-2 break-keep">
-                <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{t("featuredClassTitle", lang)}</h2>
-                <h5 className="text-xs sm:text-sm text-slate-400">{t("featuredClassSub", lang)}</h5>
+          {/* FEATURED MASTERCLASS SPOTLIGHT SECTION (Microsoft Excel Emerald Green Theme) */}
+          <section className="bg-white py-10 sm:py-14 border-y border-slate-200">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+              <div className="text-center space-y-2 break-keep">
+                <div className="flex justify-center">
+                  <div className="bg-[#107c41] text-white px-3.5 py-1 text-xs font-extrabold tracking-wide uppercase">
+                    FEATURED MASTERCLASS
+                  </div>
+                </div>
+                <h2 className="text-2xl sm:text-4xl font-black text-slate-900 font-display tracking-tight">
+                  {t("featuredClassTitle", lang)}
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 font-medium">
+                  {t("featuredClassSub", lang)}
+                </p>
               </div>
 
-              {/* Nomad Course Spotlight Card - Proportional Grid (5:7 ratio) */}
-              <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center bg-slate-950/60 p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-slate-800/80 shadow-2xl">
-                {/* Course Image Frame with Neon Animated Border (5 cols) */}
-                <div className="lg:col-span-5 relative group cursor-pointer" onClick={() => setViewMode("classroom")}>
-                  <span className="absolute top-3 left-3 z-30 inline-block rounded-full bg-yellow-400/20 text-yellow-300 border border-yellow-500/40 px-3 py-0.5 text-[10px] sm:text-xs font-bold shadow">
-                    {t("levelBeginner", lang)}
-                  </span>
+              {/* Masterclass Spotlight Card Container */}
+              <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center excel-card p-6 sm:p-10 bg-white border border-slate-200 shadow-md">
+                
+                {/* Left Spotlight Box (5 cols) */}
+                <div className="lg:col-span-5 relative group cursor-pointer space-y-3" onClick={() => setViewMode("classroom")}>
+                  <div className="relative rounded-2xl p-4 bg-[#f0fdf4] border-2 border-emerald-300 flex flex-col items-center justify-center text-center space-y-3 overflow-hidden shadow-sm">
+                    <span className="absolute top-3 left-3 bg-[#107c41] text-white px-2.5 py-0.5 text-[10px] font-extrabold uppercase rounded">
+                      {t("levelBeginner", lang)}
+                    </span>
 
-                  <div className="relative w-full rounded-2xl p-1 bg-gradient-to-r from-yellow-400 via-cyan-400 to-indigo-500 shadow-2xl transition-transform duration-300 group-hover:scale-[1.02]">
-                    <div className="aspect-video w-full rounded-xl bg-slate-950 flex flex-col items-center justify-center p-4 text-center space-y-2 overflow-hidden">
-                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-cyan-500/20 border border-cyan-400 flex items-center justify-center text-cyan-300 text-xl sm:text-2xl font-bold">
-                        ⚡
-                      </div>
-                      <div className="font-mono text-cyan-400 text-[10px] sm:text-[11px] font-bold tracking-wider">
-                        WORKFREE MASTERCLASS
-                      </div>
+                    <div className="w-12 h-12 rounded-full bg-[#107c41] text-white flex items-center justify-center text-xl font-bold font-mono shadow-md">
+                      XL
+                    </div>
+                    <div className="font-mono text-[#107c41] text-xs font-black tracking-wider">
+                      WORKFREE MASTERCLASS
                     </div>
                   </div>
 
                   {/* Overlapping Info Card */}
-                  <div className="relative -top-7 sm:-top-8 z-30 mx-auto w-11/12 rounded-xl bg-slate-800/95 border border-slate-700 p-3 text-center shadow-xl backdrop-blur-md space-y-0.5 break-keep">
-                    <h3 className="text-sm sm:text-base font-bold text-white">{t("makerTitle", lang)}</h3>
-                    <h4 className="text-[10px] sm:text-[11px] text-slate-300">{t("makerSub", lang)}</h4>
+                  <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-center shadow-sm space-y-0.5 break-keep">
+                    <h3 className="text-xs sm:text-sm font-extrabold text-slate-900">{t("makerTitle", lang)}</h3>
+                    <h4 className="text-[11px] text-slate-500 font-medium">{t("makerSub", lang)}</h4>
                   </div>
                 </div>
 
                 {/* Course Details & Checklist (7 cols) */}
-                <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-slate-300 pl-0 lg:pl-2">
+                <div className="lg:col-span-7 space-y-4 text-slate-700 pl-0 lg:pl-2">
                   <div>
-                    <h3 className="text-xl sm:text-3xl font-extrabold text-white mb-2.5 sm:mb-3 break-keep">{t("lv01Title", lang)}</h3>
+                    <h3 className="text-xl sm:text-3xl font-black text-slate-900 mb-3 break-keep font-display">
+                      {t("lv01Title", lang)}
+                    </h3>
 
-                    {/* Stacked Tech Icons */}
-                    <div className="flex space-x-2 mb-3 sm:mb-4">
-                      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-slate-700 bg-slate-800 flex items-center justify-center text-[10px] sm:text-xs font-bold text-cyan-400 shadow">
-                        XL
-                      </div>
-                      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-slate-700 bg-slate-800 flex items-center justify-center text-[10px] sm:text-xs font-bold text-blue-400 shadow">
-                        VBA
-                      </div>
-                      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-slate-700 bg-slate-800 flex items-center justify-center text-[10px] sm:text-xs font-bold text-emerald-400 shadow">
-                        AI
-                      </div>
+                    {/* Stacked Tech Badges */}
+                    <div className="flex space-x-2 mb-3">
+                      <span className="px-2.5 py-1 rounded bg-[#f0fdf4] text-[#107c41] text-xs font-extrabold border border-emerald-200">
+                        XL 엑셀
+                      </span>
+                      <span className="px-2.5 py-1 rounded bg-[#f0fdf4] text-[#107c41] text-xs font-extrabold border border-emerald-200">
+                        VBA 매크로
+                      </span>
+                      <span className="px-2.5 py-1 rounded bg-[#f0fdf4] text-[#107c41] text-xs font-extrabold border border-emerald-200">
+                        AI 프롬프트
+                      </span>
                     </div>
                   </div>
 
-                  <div className="space-y-2 text-xs sm:text-sm break-keep">
+                  <div className="space-y-2 text-xs sm:text-sm break-keep font-medium">
                     <div className="flex items-center space-x-2">
-                      <span className="text-cyan-400 font-bold text-sm sm:text-base shrink-0">✓</span>
+                      <span className="text-[#107c41] font-black text-sm shrink-0">✓</span>
                       <span>{t("check1", lang)}</span>
                     </div>
                     <div className="flex items-center space-x-2">
-                      <span className="text-cyan-400 font-bold text-sm sm:text-base shrink-0">✓</span>
+                      <span className="text-[#107c41] font-black text-sm shrink-0">✓</span>
                       <span>{t("check2", lang)}</span>
                     </div>
                     <div className="flex items-center space-x-2">
-                      <span className="text-cyan-400 font-bold text-sm sm:text-base shrink-0">✓</span>
+                      <span className="text-[#107c41] font-black text-sm shrink-0">✓</span>
                       <span>{t("check3", lang)}</span>
                     </div>
                     <div className="flex items-center space-x-2">
-                      <span className="text-cyan-400 font-bold text-sm sm:text-base shrink-0">✓</span>
+                      <span className="text-[#107c41] font-black text-sm shrink-0">✓</span>
                       <span>{t("check4", lang)}</span>
                     </div>
                   </div>
@@ -1795,7 +2044,7 @@ export default function Home() {
                   <div className="pt-2">
                     <button
                       onClick={() => setViewMode("classroom")}
-                      className="w-full sm:w-auto inline-flex items-center justify-center rounded-md bg-blue-600 hover:bg-blue-500 px-6 py-2.5 text-xs sm:text-sm font-bold text-white shadow-lg transition-colors cursor-pointer active:scale-95 text-center whitespace-nowrap"
+                      className="w-full sm:w-auto px-8 py-3.5 rounded-lg excel-btn-primary font-extrabold text-xs sm:text-sm tracking-wide cursor-pointer shadow-md transition-transform hover:scale-105"
                     >
                       <span>{t("viewDetailsBtn", lang)}</span>
                     </button>
@@ -1805,320 +2054,78 @@ export default function Home() {
             </div>
           </section>
 
-          {/* NOMAD ROADMAP TRACK CARDS SECTION (3-LEVEL MASTER ROADMAP - MOBILE UX OPTIMIZED) */}
-          <section id="roadmap" className="py-12 sm:py-20 bg-slate-900/60 border-t border-slate-800">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
-              <div className="text-center space-y-2 break-keep">
-                <span className="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-mono font-bold border border-cyan-500/30">
-                  AUTOMATION LEARNING TRACKS
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-medium text-white">{t("roadmapTitle", lang)}</h2>
-                <h5 className="text-xs sm:text-lg text-slate-400 max-w-2xl mx-auto">
-                  {t("roadmapSub", lang)}
-                </h5>
-              </div>
 
-              {/* 3 Colored Course Track Cards Row - Responsive Fluid Heights */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {/* Level 1: Excel AI & Ribbon (ONLINE NOW) */}
-                <div
-                  className="relative overflow-hidden rounded-2xl p-5 sm:p-7 min-h-[380px] shadow-xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1.5 border border-yellow-500/30"
-                  style={{ backgroundColor: "rgb(252, 180, 61)" }}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-1 rounded-full bg-slate-950/80 text-yellow-300 font-mono text-[10px] sm:text-xs font-extrabold border border-yellow-400/40 whitespace-nowrap">
-                      {t("track1Label", lang)}
-                    </span>
-                    <div className="flex space-x-1 shrink-0">
-                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-white bg-white text-slate-950 flex items-center justify-center text-[10px] sm:text-xs font-bold shadow">
-                        XL
-                      </div>
-                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-white bg-white text-slate-950 flex items-center justify-center text-[10px] sm:text-xs font-bold shadow">
-                        VBA
-                      </div>
-                    </div>
-                  </div>
 
-                  <div className="space-y-2 text-slate-950 my-auto py-3 break-keep">
-                    <div className="flex items-center justify-between">
-                      <h4 className="text-xl sm:text-2xl font-black">{t("track1Title", lang)}</h4>
-                    </div>
-                    <div className="inline-block px-2.5 py-1 rounded-lg bg-slate-950 text-yellow-300 font-black text-xs font-mono shadow-md">
-                      {t("track1Price", lang)}
-                    </div>
-                    <p className="text-[11px] sm:text-xs font-medium leading-relaxed pt-1">
-                      <span>• <strong>{lang === "en" ? "Online Video Course ($5)" : "온라인 인강 (5천원)"}</strong>: {lang === "en" ? "10 Practical VBA Macros 100-Min Course" : "10개 실전 VBA 매크로 100분 완강"}</span>
-                      <br />
-                      <span>• <strong>{lang === "en" ? "Aug 8 Live Workshop ($30)" : "8.8(토) 실강 (4만원)"}</strong>: {lang === "en" ? "3-Hour Intensive Workshop" : "3시간 집중 오프라인/라이브 실강"}</span>
-                      <br />
-                      <span>• <strong>{lang === "en" ? "1:1 Tutoring" : "1:1 맞춤 과외"}</strong>: {lang === "en" ? "Custom Automation for Your Company Files" : "내 회사 엑셀 서식 직접 자동화 1:1 지도"}</span>
-                      <br />
-                      <span className="font-bold block mt-2 text-slate-900">#NoMoreOvertime #CustomRibbonMenu #1Click #1on1Tutoring</span>
-                    </p>
-                  </div>
-
-                  <div className="space-y-2">
-                    <button
-                      onClick={() => setViewMode("classroom")}
-                      className="w-full py-2.5 rounded-xl bg-slate-950 hover:bg-slate-900 text-yellow-300 font-black text-[11px] sm:text-xs shadow-lg transition-all cursor-pointer active:scale-95 text-center break-keep"
-                    >
-                      {t("track1Btn", lang)}
-                    </button>
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        onClick={() => setShowPaymentNoticeModal(true)}
-                        className="py-2 rounded-xl bg-slate-950/90 hover:bg-slate-900 text-amber-300 font-extrabold text-[10px] sm:text-[11px] shadow transition-all cursor-pointer text-center border border-amber-400/40 break-keep"
-                      >
-                        {t("track1WorkshopBtn", lang)}
-                      </button>
-                      <button
-                        onClick={() => setShowInquiryModal(true)}
-                        className="py-2 rounded-xl bg-slate-950/90 hover:bg-slate-900 text-purple-200 font-extrabold text-[10px] sm:text-[11px] shadow transition-all cursor-pointer text-center border border-purple-400/40 break-keep"
-                      >
-                        {t("track1TutorBtn", lang)}
-                      </button>
-                    </div>
-                    <a
-                      href="/textbook.html"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="w-full py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] shadow transition-all cursor-pointer block text-center border border-yellow-300 break-keep"
-                    >
-                      {t("track1BookBtn", lang)}
-                    </a>
-                  </div>
-                </div>
-
-                {/* Level 2: Power Automate No-Touch (LIVE CLASS INQUIRY) */}
-                <div
-                  className="relative overflow-hidden rounded-2xl p-5 sm:p-7 min-h-[380px] shadow-xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1.5 border border-indigo-500/30"
-                  style={{ backgroundColor: "rgb(115, 105, 243)" }}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-1 rounded-full bg-slate-950/80 text-purple-300 font-mono text-[10px] sm:text-xs font-extrabold border border-purple-400/40 whitespace-nowrap">
-                      {t("track2Label", lang)}
-                    </span>
-                    <div className="flex space-x-1 shrink-0">
-                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-white bg-white text-slate-950 flex items-center justify-center text-[10px] sm:text-xs font-bold shadow">
-                        PA
-                      </div>
-                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-white bg-white text-slate-950 flex items-center justify-center text-[10px] sm:text-xs font-bold shadow">
-                        FLOW
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-2 text-white my-auto py-3 break-keep">
-                    <div className="flex items-center space-x-2">
-                      <h4 className="text-xl sm:text-2xl font-black">{t("track2Title", lang)}</h4>
-                    </div>
-                    <div className="inline-block px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-950 font-black text-xs font-mono">
-                      {t("track2Price", lang)}
-                    </div>
-                    <p className="text-[11px] sm:text-xs font-medium leading-relaxed">
-                      <span>• {lang === "en" ? "MS 365 Power Automate Integration" : "MS 365 무료 기본 앱 Power Automate 연동"}</span>
-                      <br />
-                      <span>• {lang === "en" ? "Auto download ERP files and trigger LV.01 Ribbon Macros" : "ERP 파일 자동 다운로드부터 LV.01 리본 매크로 자동 호출"}</span>
-                      <br />
-                      <span>• {lang === "en" ? "0% Manual Effort: Auto Preprocessing ➔ Email/Teams Notification" : "개입 0% (Zero-Touch): 전처리 ➔ 메일/팀즈 자동 발송까지 트리거 연결"}</span>
-                      <br />
-                      <span className="font-bold block mt-2 text-purple-200">#ZeroTouch #Pipeline #FullAutomation</span>
-                    </p>
-                  </div>
-
-                  <div>
-                    <button
-                      onClick={() => setShowInquiryModal(true)}
-                      className="w-full py-2.5 sm:py-3 rounded-xl bg-slate-950/90 hover:bg-slate-900 text-purple-200 font-bold text-[11px] sm:text-xs shadow-lg transition-all cursor-pointer active:scale-95 text-center border border-purple-400/30 break-keep"
-                    >
-                      {t("track2Btn", lang)}
-                    </button>
-                  </div>
-                </div>
-
-                {/* Level 3: AI Agent & Hybrid Full Automation (1:1 TUTORING INQUIRY) */}
-                <div
-                  className="relative overflow-hidden rounded-2xl p-5 sm:p-7 min-h-[380px] shadow-xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1.5 border border-cyan-500/30"
-                  style={{ backgroundColor: "rgb(59, 191, 238)" }}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-1 rounded-full bg-slate-950/80 text-cyan-300 font-mono text-[10px] sm:text-xs font-extrabold border border-cyan-400/40 whitespace-nowrap">
-                      {t("track3Label", lang)}
-                    </span>
-                    <div className="flex space-x-1 shrink-0">
-                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-white bg-white text-slate-950 flex items-center justify-center text-[10px] sm:text-xs font-bold shadow">
-                        AGY
-                      </div>
-                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-white bg-white text-slate-950 flex items-center justify-center text-[10px] sm:text-xs font-bold shadow">
-                        AI
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-2 text-slate-950 my-auto py-3 break-keep">
-                    <h4 className="text-xl sm:text-2xl font-black">{t("track3Title", lang)}</h4>
-                    <p className="text-[11px] sm:text-xs font-medium leading-relaxed">
-                      <span>• {lang === "en" ? "Antigravity / Codex / Claude AI Agent + PA + VBA" : "Antigravity / Codex / Claude Co-work + PA + VBA 3종 결합"}</span>
-                      <br />
-                      <span>• {lang === "en" ? "Autonomous 24/7 AI Agent running without human intervention" : "내가 없어도 24시간 스스로 굴러가는 자율형 업무 에이전트"}</span>
-                      <br />
-                      <span>• {lang === "en" ? "Complete automation of your work with 3-4 real project builds" : "3~4개 핵심 실무 예제 프로젝트 훈련으로 내 업무 완전 자동화"}</span>
-                      <br />
-                      <span className="font-bold block mt-2 text-slate-900">#AIAgent #EndToEnd #AutonomousExecution</span>
-                    </p>
-                  </div>
-
-                  <div>
-                    <button
-                      onClick={() => setShowInquiryModal(true)}
-                      className="w-full py-2.5 sm:py-3 rounded-xl bg-slate-950/90 hover:bg-slate-900 text-cyan-300 font-bold text-[11px] sm:text-xs shadow-lg transition-all cursor-pointer active:scale-95 text-center border border-cyan-400/30 break-keep"
-                    >
-                      🚀 1:1 과외 문의 ↗
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-          <section id="calculator" className="py-20 bg-slate-900 border-t border-slate-800">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6">
-              <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 border border-cyan-500/30 shadow-2xl space-y-8">
-                <div className="text-center space-y-2">
-                  <span className="px-3.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-mono font-bold border border-cyan-500/30">
+          {/* AUTOMATION TIME SAVINGS CALCULATOR (Microsoft Excel Emerald Green Theme) */}
+          <section id="calculator" className="py-10 sm:py-14 max-w-5xl mx-auto px-4 sm:px-8">
+            <div className="excel-card p-6 sm:p-10 bg-white border-2 border-emerald-300 shadow-md space-y-6">
+              <div className="text-center space-y-2">
+                <div className="flex justify-center">
+                  <div className="bg-[#107c41] text-white px-3.5 py-1 text-xs font-extrabold tracking-wide uppercase">
                     AUTOMATION TIME SAVINGS CALCULATOR
-                  </span>
-                  <h2 className="text-3xl font-bold text-white">{t("calcTitle", lang)}</h2>
-                  <p className="text-xs sm:text-sm text-slate-400">
-                    {lang === "en"
-                      ? "Check how many hours and financial value you can save per year by automating your daily Excel work with WorkFree!"
-                      : "매일 반복하고 계신 엑셀 노가다 업무, WorkFree 자동화 시스템 적용 시 연간 얼마나 아끼고 얼마의 시급 가치가 창출되는지 확인하세요!"}
-                  </p>
+                  </div>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 font-display">{t("calcTitle", lang)}</h2>
+                <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-2xl mx-auto">
+                  매일 반복하고 계신 엑셀 노가다 업무, WorkFree 자동화 시스템 적용 시 연간 얼마나 아끼고 얼마의 시급 가치가 창출되는지 확인하세요!
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                <div className="space-y-5 p-5 rounded-xl bg-slate-50 border border-slate-200">
+                  <div>
+                    <div className="flex justify-between items-center mb-2">
+                      <label className="text-xs font-extrabold text-slate-800">{t("calcDailyHours", lang)}</label>
+                      <span className="text-sm font-black text-[#107c41] font-mono">{calcDailyHours}시간</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="1"
+                      max="8"
+                      value={calcDailyHours}
+                      onChange={(e) => setCalcDailyHours(Number(e.target.value))}
+                      className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#107c41]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-extrabold text-slate-800 mb-2">주당 반복 횟수</label>
+                    <div className="flex space-x-2">
+                      {[1, 3, 5].map((freq) => (
+                        <button
+                          key={freq}
+                          onClick={() => setCalcFrequency(freq)}
+                          className={`flex-1 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                            calcFrequency === freq
+                              ? "excel-btn-primary font-black shadow-sm"
+                              : "bg-white text-slate-700 border border-slate-300 hover:bg-slate-100"
+                          }`}
+                        >
+                          {freq === 5 ? "매일 (주 5회)" : `주 ${freq}회`}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-                  <div className="space-y-6 bg-slate-950/80 p-6 rounded-2xl border border-slate-800">
-                    {/* Daily Hours Slider */}
-                    <div>
-                      <div className="flex justify-between items-center mb-2">
-                        <label className="text-xs font-bold text-slate-300">{t("calcDailyHours", lang)}</label>
-                        <span className="text-sm font-black text-cyan-400 font-mono">{calcDailyHours}{lang === "en" ? " hrs" : "시간"}</span>
-                      </div>
-                      <input
-                        type="range"
-                        min="1"
-                        max="8"
-                        value={calcDailyHours}
-                        onChange={(e) => setCalcDailyHours(Number(e.target.value))}
-                        className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
-                      />
-                      <div className="flex justify-between text-[10px] text-slate-500 mt-1.5 font-mono">
-                        <span>1시간</span>
-                        <span>4시간</span>
-                        <span>8시간</span>
-                      </div>
+                <div className="p-6 rounded-xl bg-[#f0fdf4] border border-emerald-300 flex flex-col justify-between space-y-4 text-center">
+                  <div className="space-y-1">
+                    <p className="text-xs font-bold text-[#107c41] uppercase tracking-wider">예상 연간 절감 시간 (90% 감축)</p>
+                    <div className="text-4xl sm:text-5xl font-black text-[#107c41] font-mono">
+                      {Math.floor(calcDailyHours * calcFrequency * 52 * 0.9).toLocaleString()}{" "}
+                      <span className="text-base text-slate-700 font-sans font-bold">시간</span>
                     </div>
-
-                    {/* Weekly Frequency */}
-                    <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-2">주당 반복 횟수</label>
-                      <div className="flex space-x-2">
-                        {[1, 3, 5].map((freq) => (
-                          <button
-                            key={freq}
-                            onClick={() => setCalcFrequency(freq)}
-                            className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                              calcFrequency === freq
-                                ? "bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20 font-black"
-                                : "bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700"
-                            }`}
-                          >
-                            {freq === 5 ? "매일 (주 5회)" : `주 ${freq}회`}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Priority 1 NEW: Hourly Wage Input */}
-                    <div>
-                      <div className="flex justify-between items-center mb-2">
-                        <label className="text-xs font-bold text-amber-300">당신의 시급 (금액 환산용)</label>
-                        <div className="flex items-center space-x-1">
-                          <input
-                            type="number"
-                            step="1000"
-                            value={hourlyWage}
-                            onChange={(e) => setHourlyWage(Math.max(1000, Number(e.target.value)))}
-                            className="w-24 px-2 py-1 text-right text-xs font-black text-amber-400 font-mono bg-slate-900 border border-amber-500/40 rounded-lg focus:outline-none focus:border-amber-400"
-                          />
-                          <span className="text-xs text-slate-400 font-bold">원</span>
-                        </div>
-                      </div>
-                      {/* Quick Wage Preset Pills */}
-                      <div className="flex flex-wrap gap-1.5">
-                        {[10000, 15000, 25000, 35000, 50000].map((wage) => (
-                          <button
-                            key={wage}
-                            onClick={() => setHourlyWage(wage)}
-                            className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition-all cursor-pointer ${
-                              hourlyWage === wage
-                                ? "bg-amber-400 text-slate-950 font-black shadow-md shadow-amber-400/20"
-                                : "bg-slate-900 text-slate-400 border border-slate-800 hover:border-slate-700 hover:text-white"
-                            }`}
-                          >
-                            {wage === 15000 ? "15,000원(기본)" : wage === 25000 ? "25,000원(대기업)" : `${wage.toLocaleString()}원`}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
+                    <p className="text-xs text-slate-600 font-bold pt-1">
+                      약 <span className="text-[#107c41] font-black">{Math.floor((calcDailyHours * calcFrequency * 52 * 0.9) / 24)}일</span>의 완전한 자유 시간 확보!
+                    </p>
                   </div>
 
-                  {/* Dynamic Calculation Results Output Box */}
-                  <div className="p-6 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col justify-between space-y-4 shadow-inner">
-                    <div className="text-center space-y-2">
-                      <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">예상 연간 절감 시간 (90% 감축)</p>
-                      <div className="text-4xl sm:text-5xl font-black text-cyan-400 font-mono tracking-tight">
-                        {Math.floor(calcDailyHours * calcFrequency * 52 * 0.9).toLocaleString()}{" "}
-                        <span className="text-lg text-slate-300 font-sans">시간</span>
-                      </div>
-                      <p className="text-xs text-slate-300 font-semibold">
-                        약{" "}
-                        <span className="text-amber-400 font-extrabold text-sm">
-                          {Math.floor((calcDailyHours * calcFrequency * 52 * 0.9) / 24)}일
-                        </span>
-                        의 완전한 자유 시간 확보! 🚀
-                      </p>
-                    </div>
-
-                    {/* Priority 1 Dynamic Money Conversion Banner */}
-                    <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-500/20 via-yellow-500/10 to-amber-500/20 border border-amber-500/40 text-center space-y-2 shadow-lg">
-                      <div className="text-[11px] font-bold text-amber-300 uppercase tracking-wider">
-                        💰 연간 돈 환산 아끼는 가치
-                      </div>
-                      <div className="text-2xl sm:text-3xl font-black text-yellow-400 font-mono tracking-tight">
-                        연간 약 {Math.floor((calcDailyHours * calcFrequency * 52 * 0.9 * hourlyWage) / 10000).toLocaleString()}만 원
-                      </div>
-                      <div className="text-[11px] sm:text-xs text-slate-200 font-semibold leading-relaxed break-keep pt-1 border-t border-amber-500/30">
-                        🔥 당신의 시급({hourlyWage.toLocaleString()}원) 기준, 1년 동안{" "}
-                        <strong className="text-yellow-300">
-                          {Math.floor((calcDailyHours * calcFrequency * 52 * 0.9 * hourlyWage) / 10000).toLocaleString()}만원 상당
-                        </strong>의 시간을 아낍니다.
-                        <br />
-                        <span className="text-cyan-300 font-extrabold">
-                          이 강의값(실강 4만 원 / 인강 5천 원)은 그 0.1%도 안 됩니다!
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Savings Progress Bar */}
-                    <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-                      <div
-                        className="bg-gradient-to-r from-cyan-400 via-amber-400 to-yellow-400 h-full rounded-full transition-all duration-500"
-                        style={{
-                          width: `${Math.min(((calcDailyHours * calcFrequency * 52 * 0.9) / 1500) * 100, 100)}%`,
-                        }}
-                      ></div>
-                    </div>
-                  </div>
+                  <button
+                    onClick={() => setViewMode("classroom")}
+                    className="w-full py-3 rounded-lg excel-btn-primary font-bold text-xs cursor-pointer shadow-md"
+                  >
+                    지금 바로 엑셀 AI 자동화 시작하기 ➔
+                  </button>
                 </div>
               </div>
             </div>
@@ -2128,104 +2135,64 @@ export default function Home() {
 
 
 
-          {/* Priority 3: 8.8(토) LIVE CLASS EARLYBIRD RECRUITMENT SECTION */}
-          <section id="schedule" className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6 scroll-mt-20">
-            <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-slate-900 via-cyan-950/60 to-slate-900 border border-cyan-500/40 text-center space-y-6 shadow-2xl relative overflow-hidden">
+          {/* Priority 3: 8.8(토) LIVE CLASS EARLYBIRD RECRUITMENT SECTION (Microsoft Excel Emerald Green Theme) */}
+          <section id="schedule" className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6 scroll-mt-20 py-8">
+            <div className="excel-card p-6 sm:p-10 bg-white border-2 border-emerald-300 text-center space-y-6 shadow-md relative overflow-hidden">
               {/* Top Real-time recruitment pill */}
               <div className="flex flex-wrap items-center justify-center gap-2">
-                <span className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-black border border-rose-500/40 animate-pulse">
-                  <span className="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
-                  <span>{t("liveRecruitingBadge", lang)}</span>
+                <span className="bg-[#107c41] text-white px-3.5 py-1 text-xs font-extrabold uppercase tracking-wide">
+                  {t("liveRecruitingBadge", lang)}
                 </span>
-                <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-300 text-xs font-bold border border-cyan-500/30 font-mono">
-                  <span>{t("liveDateBadge", lang)}</span>
+                <span className="bg-emerald-50 text-[#107c41] px-3 py-1 text-xs font-extrabold border border-emerald-200">
+                  {t("liveDateBadge", lang)}
                 </span>
               </div>
 
               {/* Section Title */}
               <div className="space-y-2 max-w-2xl mx-auto">
-                <h2 className="text-2xl sm:text-4xl font-extrabold text-white leading-tight break-keep">
+                <h2 className="text-2xl sm:text-4xl font-black text-slate-900 font-display leading-tight break-keep">
                   {t("liveTitle", lang)}
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed break-keep">
+                <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed break-keep">
                   {t("liveSub", lang)}
                 </p>
               </div>
 
-              {/* Seat Progress & Countdown Card */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto items-stretch">
-                {/* 1. Seat Counter Status */}
-                <div className="p-5 rounded-2xl bg-slate-950/90 border border-amber-500/40 text-left space-y-3 shadow-lg">
-                  <div className="flex items-center justify-between text-xs font-bold">
-                    <span className="text-amber-300">🔥 실시간 참가 모집 현황</span>
-                    <span className="text-rose-400 font-mono font-black animate-pulse">
-                      잔여 {LIVE_CLASS_MAX_SEATS - LIVE_CLASS_ENROLLED_SEATS}석 (마감 임박!)
+              {/* Earlybird Countdown Timer & Price */}
+              <div className="max-w-xl mx-auto p-5 rounded-xl bg-[#f0fdf4] border border-emerald-300 text-left space-y-3 shadow-sm">
+                <div>
+                  <div className="flex items-center justify-between text-xs font-bold mb-2">
+                    <span className="text-[#107c41]">⏳ 얼리버드 마감 카운트다운</span>
+                    <span className="bg-[#107c41] text-white px-2 py-0.5 font-mono text-[10px] font-bold">
+                      D-{timeLeft.days}
                     </span>
                   </div>
-                  <div className="flex items-baseline justify-between font-mono">
-                    <span className="text-2xl sm:text-3xl font-black text-white">
-                      {LIVE_CLASS_ENROLLED_SEATS} <span className="text-sm font-sans text-slate-400">/ {LIVE_CLASS_MAX_SEATS}명 완료</span>
-                    </span>
-                    <span className="text-xs font-bold text-cyan-400">
-                      {((LIVE_CLASS_ENROLLED_SEATS / LIVE_CLASS_MAX_SEATS) * 100)}% 진행됨
-                    </span>
-                  </div>
-
-                  {/* Seat visual progress bar */}
-                  <div className="space-y-1">
-                    <div className="w-full bg-slate-800 rounded-full h-3 overflow-hidden p-0.5 border border-slate-700">
-                      <div
-                        className="bg-gradient-to-r from-yellow-400 via-amber-400 to-rose-500 h-full rounded-full transition-all duration-1000 shadow-md shadow-amber-500/30"
-                        style={{ width: `${(LIVE_CLASS_ENROLLED_SEATS / LIVE_CLASS_MAX_SEATS) * 100}%` }}
-                      ></div>
+                  {/* Ticking Clock Box */}
+                  <div className="grid grid-cols-4 gap-1.5 text-center font-mono">
+                    <div className="p-2 rounded-lg bg-white border border-emerald-200">
+                      <div className="text-lg font-black text-[#107c41]">{String(timeLeft.days).padStart(2, '0')}</div>
+                      <div className="text-[9px] text-slate-500 font-sans">일</div>
                     </div>
-                    <div className="flex justify-between text-[10px] text-slate-400 font-mono">
-                      <span>모집 시작</span>
-                      <span>최대 5명 정원 마감</span>
+                    <div className="p-2 rounded-lg bg-white border border-emerald-200">
+                      <div className="text-lg font-black text-[#107c41]">{String(timeLeft.hours).padStart(2, '0')}</div>
+                      <div className="text-[9px] text-slate-500 font-sans">시간</div>
+                    </div>
+                    <div className="p-2 rounded-lg bg-white border border-emerald-200">
+                      <div className="text-lg font-black text-[#107c41]">{String(timeLeft.minutes).padStart(2, '0')}</div>
+                      <div className="text-[9px] text-slate-500 font-sans">분</div>
+                    </div>
+                    <div className="p-2 rounded-lg bg-white border border-emerald-200">
+                      <div className="text-lg font-black text-rose-600 animate-pulse">{String(timeLeft.seconds).padStart(2, '0')}</div>
+                      <div className="text-[9px] text-slate-500 font-sans">초</div>
                     </div>
                   </div>
-
-                  <p className="text-[11px] text-slate-300 font-medium pt-1">
-                    현재 <strong>4명 신청 완료</strong>! 마지막 <strong>1자리</strong> 남았습니다.
-                  </p>
                 </div>
 
-                {/* 2. Earlybird Countdown Timer & Price */}
-                <div className="p-5 rounded-2xl bg-slate-950/90 border border-cyan-500/40 text-left space-y-3 shadow-lg flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between text-xs font-bold mb-2">
-                      <span className="text-cyan-300">⏳ 얼리버드 마감 카운트다운</span>
-                      <span className="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono text-[10px]">
-                        D-{timeLeft.days}
-                      </span>
-                    </div>
-                    {/* Ticking Clock Box */}
-                    <div className="grid grid-cols-4 gap-1 text-center font-mono">
-                      <div className="p-2 rounded-lg bg-slate-900 border border-slate-800">
-                        <div className="text-lg sm:text-xl font-black text-cyan-400">{String(timeLeft.days).padStart(2, '0')}</div>
-                        <div className="text-[9px] text-slate-400 uppercase">일</div>
-                      </div>
-                      <div className="p-2 rounded-lg bg-slate-900 border border-slate-800">
-                        <div className="text-lg sm:text-xl font-black text-cyan-400">{String(timeLeft.hours).padStart(2, '0')}</div>
-                        <div className="text-[9px] text-slate-400 uppercase">시간</div>
-                      </div>
-                      <div className="p-2 rounded-lg bg-slate-900 border border-slate-800">
-                        <div className="text-lg sm:text-xl font-black text-cyan-400">{String(timeLeft.minutes).padStart(2, '0')}</div>
-                        <div className="text-[9px] text-slate-400 uppercase">분</div>
-                      </div>
-                      <div className="p-2 rounded-lg bg-slate-900 border border-slate-800">
-                        <div className="text-lg sm:text-xl font-black text-rose-400 animate-pulse">{String(timeLeft.seconds).padStart(2, '0')}</div>
-                        <div className="text-[9px] text-slate-400 uppercase">초</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="pt-2 border-t border-slate-800 flex items-center justify-between">
-                    <span className="text-xs text-slate-400 font-bold">8.8(토) 실강 얼리버드 수강료</span>
-                    <div className="text-right">
-                      <span className="text-xs line-through text-slate-500 mr-2 font-mono">100,000원</span>
-                      <span className="text-lg font-black text-amber-400 font-mono">40,000원 <span className="text-xs font-bold text-rose-400 font-sans">(60% OFF)</span></span>
-                    </div>
+                <div className="pt-2 border-t border-emerald-200 flex items-center justify-between">
+                  <span className="text-xs text-slate-600 font-bold">LV.01 온라인 동영상 마스터클래스 수강료</span>
+                  <div className="text-right">
+                    <span className="text-xs line-through text-slate-400 mr-2 font-mono">50,000원</span>
+                    <span className="text-lg font-black text-[#107c41] font-mono">5,000원 (90% 특가)</span>
                   </div>
                 </div>
               </div>
@@ -2234,7 +2201,7 @@ export default function Home() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
                 <button
                   onClick={() => setViewMode("classroom")}
-                  className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:from-yellow-300 hover:to-amber-400 text-slate-950 font-black text-sm shadow-xl shadow-yellow-500/25 transition-all flex items-center justify-center space-x-2 active:scale-95 cursor-pointer"
+                  className="w-full sm:w-auto px-8 py-3.5 rounded-lg excel-btn-primary font-bold text-xs sm:text-sm tracking-wide cursor-pointer shadow-md transition-transform hover:scale-105"
                 >
                   <span>{t("liveApplyBtn", lang)}</span>
                 </button>
@@ -2242,107 +2209,139 @@ export default function Home() {
                   href="https://jobs.kr.karrotmarket.com/shared/profiles/6a5888b11b54fcb878ff3b65"
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-400 hover:to-amber-500 text-white font-extrabold text-sm shadow-xl shadow-orange-500/20 transition-all flex items-center justify-center space-x-2 active:scale-95 cursor-pointer"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-lg bg-[#ff6f0f] hover:bg-[#e85e00] text-white font-extrabold text-xs sm:text-sm shadow-md transition-transform hover:scale-105 cursor-pointer"
                 >
                   <span>{t("liveKarrotBtn", lang)}</span>
                 </a>
-                <button
-                  onClick={() => setShowInquiryModal(true)}
-                  className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-slate-950 border border-slate-800 hover:border-cyan-500/40 text-sm font-bold text-cyan-300 transition-all flex items-center justify-center space-x-2 active:scale-95 cursor-pointer shadow-inner"
-                >
-                  <span>{t("liveInquiryBtn", lang)}</span>
-                </button>
-              </div>
-
-              <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-cyan-500/30 text-xs text-cyan-300 max-w-xl mx-auto leading-relaxed font-semibold shadow-inner">
-                💡 수강생 패스키(비밀번호)를 입력하면 10강 VOD 마스터클래스 동영상이 즉시 해금되어 무제한 재생됩니다.
               </div>
             </div>
           </section>
 
-          {/* 1:1 LESSON & OUTSOURCING (1:1 과외 & 외주 제작 서비스) */}
-          <section id="roadmap-prices" className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+          {/* 1:1 LESSON & OUTSOURCING (WorkFree 자동화 가격 사다리 - Microsoft Excel Emerald Green Theme) */}
+          <section id="roadmap-prices" className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6 py-8">
             <div className="text-center space-y-2">
-              <span className="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold border border-cyan-500/30">
-                💎💎 {t("priceLadderTitle", lang)}
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white">{t("priceLadderTitle", lang)}</h2>
-              <p className="text-xs text-slate-400">{t("priceLadderSub", lang)}</p>
+              <div className="flex justify-center">
+                <div className="bg-[#107c41] text-white px-3.5 py-1 text-xs font-extrabold tracking-wide uppercase">
+                  💎💎💎💎 WorkFree 자동화 가격 사다리
+                </div>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 font-display">{t("priceLadderTitle", lang)}</h2>
+              <p className="text-xs sm:text-sm text-slate-600 font-medium">{t("priceLadderSub", lang)}</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-6 rounded-2xl bg-slate-900 border border-cyan-500/50 space-y-3 ring-1 ring-cyan-500/30">
-                <div className="text-cyan-400 font-extrabold text-xs uppercase font-mono">{lang === "en" ? "LV.01 Online" : "LV.01 온라인"}</div>
-                <h3 className="font-bold text-base text-white">{lang === "en" ? "10-Lesson Masterclass" : "10강 VOD 마스터클래스"}</h3>
-                <div className="text-lg font-black text-amber-400 font-mono">{lang === "en" ? "$5" : "5,000원"}</div>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  {lang === "en" ? "10 practical macros · 100-min course · Instant access upon payment" : "10개 실전 매크로 · 100분 완강 · 결제 완료 즉시 수강 시작"}
-                </p>
-              </div>
-
-              <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-                <div className="text-yellow-400 font-extrabold text-xs uppercase font-mono">{lang === "en" ? "LV.02 Live Workshop" : "LV.02 실강 · 얼리버드 특가"}</div>
-                <h3 className="font-bold text-base text-white">{lang === "en" ? "No-Touch Pipeline (3 Hours)" : "No-Touch 파이프라인 (3시간)"}</h3>
-                <div className="flex items-baseline space-x-1 font-mono">
-                  <span className="text-xs line-through text-slate-500 font-bold">{lang === "en" ? "$80" : "10만원대"}</span>
-                  <span className="text-lg font-black text-amber-400">{lang === "en" ? "Earlybird $40~" : "얼리버드 5만원대~"}</span>
-                  <span className="text-[10px] text-slate-400 font-sans font-normal">{lang === "en" ? "(Inquire)" : "(문의)"}</span>
+              {/* Card 1: LV.01 온라인 */}
+              <div className="excel-card p-6 bg-white border-2 border-emerald-300 shadow-md space-y-3 flex flex-col justify-between">
+                <div className="space-y-3">
+                  <div className="text-[#107c41] font-extrabold text-xs uppercase font-mono">{lang === "en" ? "LV.01 Online" : "LV.01 온라인"}</div>
+                  <h3 className="font-black text-base text-slate-900">{lang === "en" ? "10-Lesson Masterclass" : "10강 VOD 마스터클래스"}</h3>
+                  <div className="inline-block px-2.5 py-1 rounded bg-[#f0fdf4] text-[#107c41] font-black text-base font-mono border border-emerald-200">
+                    {lang === "en" ? "$5" : "5,000원"}
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed font-medium">
+                    {lang === "en" ? "10 practical macros · 100-min course · Instant access upon payment" : "10개 실전 매크로 · 100분 완강 · 결제 완료 즉시 수강 시작"}
+                  </p>
                 </div>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  {lang === "en" ? "Power Automate + VBA zero-touch automation workshop" : "Power Automate + VBA 연동 개입 0% 완전 자동화 실강"}
-                </p>
+                <button
+                  onClick={() => setViewMode("classroom")}
+                  className="w-full py-2.5 rounded-lg excel-btn-primary font-bold text-xs cursor-pointer text-center"
+                >
+                  수강하기 ➔
+                </button>
               </div>
 
-              <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-                <div className="text-blue-400 font-extrabold text-xs uppercase font-mono">{lang === "en" ? "LV.03 Custom 1:1" : "LV.03 맞춤반"}</div>
-                <h3 className="font-bold text-base text-white">{lang === "en" ? "Project-Based 1:1 Tutoring" : "프로젝트형 1:1 과외"}</h3>
-                <div className="text-base font-bold text-blue-300 font-mono">{lang === "en" ? "Custom Quote" : "상담 후 맞춤 견적"}</div>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  {lang === "en" ? "Build custom automation with your real work dataset 1:1" : "내 실무 데이터 세트로 1:1 직접 구축하는 프리미엄 과외"}
-                </p>
+              {/* Card 2: LV.02 고급 워크숍 */}
+              <div className="excel-card p-6 bg-white border border-slate-200 hover:border-[#107c41] shadow-sm space-y-3 flex flex-col justify-between">
+                <div className="space-y-3">
+                  <div className="text-[#107c41] font-extrabold text-xs uppercase font-mono">{lang === "en" ? "LV.02 Live Workshop" : "LV.02 고급 워크숍 (문의)"}</div>
+                  <h3 className="font-black text-base text-slate-900">{lang === "en" ? "No-Touch Pipeline (3 Hours)" : "No-Touch 파이프라인 (3시간)"}</h3>
+                  <div className="flex items-baseline space-x-1.5 font-mono">
+                    <span className="text-xs line-through text-slate-400 font-bold">{lang === "en" ? "$80" : "10만원대"}</span>
+                    <span className="text-sm font-black text-[#107c41]">{lang === "en" ? "Earlybird $40~" : "얼리버드 5만원대~"}</span>
+                    <span className="text-[10px] text-slate-500 font-sans font-normal">{lang === "en" ? "(Inquire)" : "(문의)"}</span>
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed font-medium">
+                    {lang === "en" ? "Power Automate + VBA zero-touch automation workshop" : "Power Automate + VBA 연동 개입 0% 완전 자동화 워크숍"}
+                  </p>
+                </div>
+                <button
+                  onClick={() => setShowInquiryModal(true)}
+                  className="w-full py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs border border-slate-300 cursor-pointer text-center"
+                >
+                  문의하기 ↗
+                </button>
               </div>
 
-              <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-                <div className="text-emerald-400 font-extrabold text-xs uppercase font-mono">{lang === "en" ? "Outsourcing" : "외주 제작"}</div>
-                <h3 className="font-bold text-base text-white">{lang === "en" ? "Custom Macro Development" : "매크로 맞춤 개발 대행"}</h3>
-                <div className="text-base font-bold text-emerald-300 font-mono">{lang === "en" ? "Custom Quote" : "상담 후 맞춤 견적"}</div>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  {lang === "en" ? "We develop urgent automation macros for your company" : "당장 내일 급한 업무 자동화 매크로를 대신 제작해 드리는 대행"}
-                </p>
+              {/* Card 3: LV.03 맞춤반 */}
+              <div className="excel-card p-6 bg-white border border-slate-200 hover:border-[#107c41] shadow-sm space-y-3 flex flex-col justify-between">
+                <div className="space-y-3">
+                  <div className="text-[#107c41] font-extrabold text-xs uppercase font-mono">{lang === "en" ? "LV.03 Custom 1:1" : "LV.03 맞춤반"}</div>
+                  <h3 className="font-black text-base text-slate-900">{lang === "en" ? "Project-Based 1:1 Tutoring" : "프로젝트형 1:1 과외"}</h3>
+                  <div className="text-sm font-bold text-[#107c41] font-mono">{lang === "en" ? "Custom Quote" : "상담 후 맞춤 견적"}</div>
+                  <p className="text-xs text-slate-600 leading-relaxed font-medium">
+                    {lang === "en" ? "Build custom automation with your real work dataset 1:1" : "내 실무 데이터 세트로 1:1 직접 구축하는 프리미엄 과외"}
+                  </p>
+                </div>
+                <button
+                  onClick={() => setShowInquiryModal(true)}
+                  className="w-full py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs border border-slate-300 cursor-pointer text-center"
+                >
+                  과외 문의 ↗
+                </button>
+              </div>
+
+              {/* Card 4: 외주 제작 */}
+              <div className="excel-card p-6 bg-white border border-slate-200 hover:border-[#107c41] shadow-sm space-y-3 flex flex-col justify-between">
+                <div className="space-y-3">
+                  <div className="text-[#107c41] font-extrabold text-xs uppercase font-mono">{lang === "en" ? "Outsourcing" : "외주 제작"}</div>
+                  <h3 className="font-black text-base text-slate-900">{lang === "en" ? "Custom Macro Development" : "매크로 맞춤 개발 대행"}</h3>
+                  <div className="text-sm font-bold text-[#107c41] font-mono">{lang === "en" ? "Custom Quote" : "상담 후 맞춤 견적"}</div>
+                  <p className="text-xs text-slate-600 leading-relaxed font-medium">
+                    {lang === "en" ? "We develop urgent automation macros for your company" : "당장 내일 급한 업무 자동화 매크로를 대신 제작해 드리는 대행"}
+                  </p>
+                </div>
+                <button
+                  onClick={() => setShowInquiryModal(true)}
+                  className="w-full py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs border border-slate-300 cursor-pointer text-center"
+                >
+                  개발 문의 ↗
+                </button>
               </div>
             </div>
           </section>
 
-          {/* POST-PURCHASE UP-SELL FLOW SECTION */}
-          <section className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6 pt-4">
-            <div className="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-slate-800 space-y-6">
-              <div className="space-y-1.5 text-center sm:text-left">
-                <span className="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-mono font-bold border border-cyan-500/30">
-                  POST-PURCHASE JOURNEY
-                </span>
-                <h3 className="text-xl sm:text-2xl font-black text-white">{t("journeyTitle", lang)}</h3>
-                <p className="text-xs text-slate-400">{t("journeySub", lang)}</p>
+          {/* POST-PURCHASE UP-SELL FLOW SECTION (Microsoft Excel Emerald Green Theme) */}
+          <section className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6 py-6">
+            <div className="excel-card p-6 sm:p-8 bg-white border border-slate-200 shadow-md space-y-6">
+              <div className="space-y-1 text-center sm:text-left">
+                <div className="flex justify-center sm:justify-start">
+                  <span className="bg-[#107c41] text-white px-3 py-1 text-xs font-extrabold tracking-wide uppercase">
+                    POST-PURCHASE JOURNEY
+                  </span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-black text-slate-900 font-display">{t("journeyTitle", lang)}</h3>
+                <p className="text-xs text-slate-600 font-medium">결제 완료 시점부터 무인 자동화 구축까지의 3단계 후속 케어 안내입니다.</p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
-                  <span className="text-[10px] font-mono text-cyan-400 font-bold uppercase">STEP 01</span>
-                  <h4 className="font-bold text-sm text-white">{lang === "en" ? "LV.01 Enrollment Complete" : "LV.01 결제 완료"}</h4>
-                  <p className="text-xs text-slate-400 leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#f0fdf4] border border-emerald-300 space-y-2">
+                  <span className="text-[10px] font-mono text-[#107c41] font-extrabold uppercase">STEP 01</span>
+                  <h4 className="font-bold text-sm text-slate-900">{lang === "en" ? "LV.01 Enrollment Complete" : "LV.01 결제 완료"}</h4>
+                  <p className="text-xs text-slate-600 leading-relaxed font-medium">
                     {lang === "en" ? "Instant access to 10 video lectures & practice templates upon enrollment" : "5,000원 결제 즉시 10강 플레이어 전체 시청 및 실전 자동화 학습 시작"}
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
-                  <span className="text-[10px] font-mono text-amber-400 font-bold uppercase">STEP 02</span>
-                  <h4 className="font-bold text-sm text-white">{lang === "en" ? "3-Day Follow-Up & Feedback" : "3일 후 자동 커스터마이징 피드백"}</h4>
-                  <p className="text-xs text-slate-400 leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#f0fdf4] border border-emerald-300 space-y-2">
+                  <span className="text-[10px] font-mono text-[#107c41] font-extrabold uppercase">STEP 02</span>
+                  <h4 className="font-bold text-sm text-slate-900">{lang === "en" ? "3-Day Follow-Up & Feedback" : "3일 후 자동 커스터마이징 피드백"}</h4>
+                  <p className="text-xs text-slate-600 leading-relaxed font-medium">
                     {lang === "en" ? '"Did you build your custom Excel Ribbon menu?" Q&A support for work application' : '"나만의 엑셀 리본 메뉴 잘 제작하셨나요?" 실무 적용 Q&A 후속 케어'}
                   </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
-                  <span className="text-[10px] font-mono text-purple-400 font-bold uppercase">STEP 03</span>
-                  <h4 className="font-bold text-sm text-white">{lang === "en" ? "LV.02/03 Advanced Expansion" : "LV.02/03 연계 확장"}</h4>
-                  <p className="text-xs text-slate-400 leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#f0fdf4] border border-emerald-300 space-y-2">
+                  <span className="text-[10px] font-mono text-[#107c41] font-extrabold uppercase">STEP 03</span>
+                  <h4 className="font-bold text-sm text-slate-900">{lang === "en" ? "LV.02/03 Advanced Expansion" : "LV.02/03 연계 확장"}</h4>
+                  <p className="text-xs text-slate-600 leading-relaxed font-medium">
                     {lang === "en" ? "Consultation for LV.02 No-Touch pipeline & 1:1 tutoring for enterprise automation" : "LV.02 파이프라인(얼리버드 5만원대~) & 1:1 과외 문의로 무인 자동화 구축 상담 진행"}
                   </p>
                 </div>
@@ -2352,40 +2351,40 @@ export default function Home() {
 
 
 
-          {/* FOOTER & BUSINESS INFORMATION */}
-          <footer className="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-16 text-xs text-slate-500 space-y-3 border-t border-slate-800/80">
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-semibold text-slate-300 text-sm">
+          {/* FOOTER & BUSINESS INFORMATION (Microsoft Excel Emerald Green Theme) */}
+          <footer className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-16 text-xs text-slate-500 space-y-4 border-t border-slate-200">
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-bold text-slate-700 text-sm">
               <span>{lang === "en" ? "Company: WorkFree Market" : "상호명: 워크프리마켓 (WorkFree Market)"}</span>
               <span>•</span>
               <span>{lang === "en" ? "CEO: Ayoung Yoon" : "대표자: 윤아영"}</span>
               <span>•</span>
               <span>{lang === "en" ? "Business Reg #: 310-46-01336" : "사업자등록번호: 310-46-01336"}</span>
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-slate-400">
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-slate-600 font-medium">
               <span>{lang === "en" ? "Address: 567 Songpa-daero, Songpa-gu, Seoul, Korea" : "주소: 서울특별시 송파구 송파대로 567 (잠실동)"}</span>
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-slate-400">
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-slate-600 font-medium">
               <span>{lang === "en" ? "Support Line: +82 70-8080-2814" : "고객센터 / 대표전화: 070-8080-2814"}</span>
               <span>•</span>
               <span>Email: contact@workfreemarket.com</span>
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-slate-400 text-[11px]">
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-slate-600 font-bold text-[11px] pt-1">
               <button
                 onClick={() => setShowTermsModal(true)}
-                className="text-slate-300 hover:text-white font-bold underline cursor-pointer"
+                className="text-slate-700 hover:text-[#107c41] underline cursor-pointer"
               >
                 {t("termsOfService", lang)}
               </button>
               <span>•</span>
               <button
                 onClick={() => setShowPrivacyModal(true)}
-                className="text-cyan-400 hover:text-cyan-300 font-bold underline cursor-pointer"
+                className="text-[#107c41] hover:underline cursor-pointer"
               >
                 {t("privacyPolicy", lang)}
               </button>
             </div>
-            <div className="pt-2 text-[11px] text-slate-600 text-center">
-              {t("footerRights", lang)}
+            <div className="text-center text-[11px] text-slate-400 font-medium pt-2">
+              Copyright © 2026 WorkFree Market &amp; WorkFree Class. All rights reserved. Official Excel AI Automation Partner.
             </div>
           </footer>
         </div>
@@ -2395,24 +2394,24 @@ export default function Home() {
       {/* 2. CLASSROOM VIEW (10강 동영상 마스터클래스 온라인 수강실) */}
       {/* ====================================================================== */}
       {viewMode === "classroom" && (
-        <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-0">
+        <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-0 bg-[#f8fafc]">
           {/* Left Column: Video Player & Lecture Details (8 cols) */}
-          <section className="lg:col-span-8 p-3 sm:p-4 md:p-6 space-y-4 sm:space-y-6 overflow-y-auto lg:border-r border-slate-800/80">
+          <section className="lg:col-span-8 p-3 sm:p-4 md:p-6 space-y-4 sm:space-y-6 overflow-y-auto lg:border-r border-slate-200">
             {/* Responsive 16:9 Video Player Container */}
-            <div ref={playerContainerRef} className="relative w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden bg-black border border-slate-800 shadow-2xl shadow-black/80 group">
+            <div ref={playerContainerRef} className="relative w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden bg-slate-950 border border-slate-300 shadow-xl group">
               {!isAuthenticated ? (
                 <div
                   onClick={() => setShowLicenseModal(true)}
-                  className="w-full h-full flex flex-col items-center justify-center p-4 sm:p-6 text-center space-y-3 sm:space-y-4 bg-slate-950/95 backdrop-blur-md cursor-pointer group hover:bg-slate-950 transition-all border border-cyan-500/20 hover:border-cyan-500/50"
+                  className="w-full h-full flex flex-col items-center justify-center p-4 sm:p-6 text-center space-y-3 sm:space-y-4 bg-slate-950/95 backdrop-blur-md cursor-pointer group hover:bg-slate-950 transition-all border border-emerald-500/30 hover:border-[#107c41]"
                 >
-                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-cyan-500 to-blue-600 border-2 border-cyan-400 flex items-center justify-center text-white text-xl sm:text-2xl shadow-xl shadow-cyan-500/30 group-hover:scale-110 transition-transform">
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#107c41] border-2 border-emerald-300 flex items-center justify-center text-white text-xl sm:text-2xl shadow-xl group-hover:scale-110 transition-transform">
                     ▶
                   </div>
                   <div className="space-y-1">
                     <p className="text-sm sm:text-base font-extrabold text-white">
                       {t("licenseOverlayTitle", lang)}
                     </p>
-                    <p className="text-xs text-cyan-400 font-semibold">
+                    <p className="text-xs text-emerald-300 font-semibold">
                       {t("licenseOverlaySub", lang)}
                     </p>
                   </div>
@@ -2459,40 +2458,40 @@ export default function Home() {
             </div>
 
             {/* Lecture Controls & Prev/Next Navigation */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-sm">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
               <div>
                 <div className="flex items-center space-x-2 mb-1">
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+                  <span className="excel-tag">
                     {lang === "en" ? `Lesson #${currentLecture.id}` : `강의 #${currentLecture.id}`}
                   </span>
-                  <span className="text-[11px] sm:text-xs text-slate-400 font-medium">{lang === "en" ? "Duration" : "재생시간"} {currentLecture.duration}</span>
+                  <span className="text-[11px] sm:text-xs text-slate-500 font-bold">{lang === "en" ? "Duration" : "재생시간"} {currentLecture.duration}</span>
                 </div>
-                <h2 className="text-base sm:text-xl font-bold text-white tracking-tight leading-snug">
+                <h2 className="text-base sm:text-xl font-bold text-slate-900 tracking-tight leading-snug">
                   {getLectureTitle(currentLecture, lang)}
                 </h2>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2.5 pt-2 md:pt-0 border-t md:border-t-0 border-slate-800/80">
+              <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2.5 pt-2 md:pt-0 border-t md:border-t-0 border-slate-200">
                 {/* Prev / Next & Fullscreen Navigation Buttons */}
                 <div className="flex items-center space-x-1.5">
                   <button
                     onClick={handlePrevLecture}
                     disabled={currentLecture.id === 1}
-                    className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold text-slate-200 transition-colors"
+                    className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold text-slate-800 transition-colors border border-slate-300"
                   >
                     {t("prevBtn", lang)}
                   </button>
                   <button
                     onClick={handleNextLecture}
                     disabled={currentLecture.id === LECTURES.length}
-                    className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold text-slate-200 transition-colors"
+                    className="px-3.5 py-2 rounded-xl excel-btn-primary disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold transition-colors"
                   >
                     {t("nextBtn", lang)}
                   </button>
                   {!currentDriveId && (
                     <button
                       onClick={handleToggleFullscreen}
-                      className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-cyan-400 border border-slate-700 transition-colors"
+                      className="px-3.5 py-2 rounded-xl bg-[#f0fdf4] hover:bg-emerald-100 text-xs font-bold text-[#107c41] border border-emerald-300 transition-colors"
                       title="Fullscreen"
                     >
                       {t("fullscreenBtn", lang)}
@@ -2504,16 +2503,16 @@ export default function Home() {
 
             {/* Resume Playback Banner */}
             {(lectureTimestamps[currentLecture.id] || 0) > 3 && (
-              <div className="p-3.5 rounded-2xl bg-cyan-950/40 border border-cyan-500/30 text-xs text-cyan-200 flex flex-col sm:flex-row items-center justify-between gap-2 shadow-lg">
+              <div className="p-3.5 rounded-2xl bg-[#f0fdf4] border border-emerald-300 text-xs text-[#107c41] flex flex-col sm:flex-row items-center justify-between gap-2 shadow-sm">
                 <div className="flex items-center space-x-2">
-                  <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shrink-0"></span>
+                  <span className="w-2 h-2 rounded-full bg-[#107c41] animate-pulse shrink-0"></span>
                   <span>
                     ⏱️ <strong>{t("resumeNotice", lang)} ({formatSeconds(lectureTimestamps[currentLecture.id] || 0)})</strong>
                   </span>
                 </div>
                 <button
                   onClick={() => handleResetProgress(currentLecture.id)}
-                  className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white text-[11px] font-bold border border-slate-700 transition-all cursor-pointer shrink-0"
+                  className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-bold border border-slate-300 transition-all cursor-pointer shrink-0"
                 >
                   {t("restartBtn", lang)}
                 </button>
@@ -2521,15 +2520,15 @@ export default function Home() {
             )}
 
             {/* Lecture Summary & Core Points Section */}
-            <div className="rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <div className="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+            <div className="rounded-2xl bg-white border border-slate-200 p-6 space-y-4 shadow-sm">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div className="excel-tag">
                   📝 {lang === "en" ? "Lesson Summary & Key Points" : "강의 요약 & 학습 포인트"}
                 </div>
               </div>
 
-              <div className="space-y-4 text-sm leading-relaxed text-slate-300">
-                <p className="bg-slate-950/60 p-4 rounded-xl border border-slate-800/60 text-slate-300">
+              <div className="space-y-4 text-sm leading-relaxed text-slate-700">
+                <p className="bg-[#f8fafc] p-4 rounded-xl border border-slate-200 text-slate-800 font-medium">
                   {getLectureSummary(currentLecture, lang)}
                 </p>
                 <div>
@@ -2549,15 +2548,15 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Right Column: 10-Lecture Playlist Sidebar (4 cols) */}
-          <section className="lg:col-span-4 p-3 sm:p-4 md:p-6 bg-slate-900/40 space-y-4 lg:overflow-y-auto lg:max-h-[calc(100vh-60px)] lg:sticky lg:top-[60px]">
-            <div className="space-y-3 pb-3 border-b border-slate-800">
+          {/* Right Column: 10-Lecture Playlist Sidebar (4 cols - Microsoft Excel Emerald Green Theme) */}
+          <section className="lg:col-span-4 p-4 sm:p-5 bg-[#f8fafc] space-y-4 border-l border-slate-200 lg:overflow-y-auto lg:max-h-[calc(100vh-60px)] lg:sticky lg:top-[60px]">
+            <div className="space-y-3 pb-3 border-b border-slate-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="font-bold text-sm sm:text-base text-white">{t("curriculumSidebarTitle", lang)}</h3>
-                  <p className="text-[11px] sm:text-xs text-slate-400">{lang === "en" ? "10 Lessons • 100-Min Course" : "총 10강 • 100분 완강 코스"}</p>
+                  <h3 className="font-black text-base sm:text-lg text-slate-900 font-display">{t("curriculumSidebarTitle", lang)}</h3>
+                  <p className="text-[11px] sm:text-xs text-slate-500 font-medium">{lang === "en" ? "10 Lessons • 100-Min Course" : "총 10강 • 100분 완강 코스"}</p>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-[10px] sm:text-xs font-extrabold border border-cyan-500/30">
+                <span className="px-2.5 py-1 rounded bg-[#107c41] text-white text-[10px] sm:text-xs font-extrabold shadow-sm">
                   {lang === "en" ? "LV.01 Enrolled" : "LV.01 수강 중"}
                 </span>
               </div>
@@ -2568,7 +2567,7 @@ export default function Home() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t("searchPlaceholder", lang)}
-                className="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500/60 transition-all"
+                className="w-full px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#107c41] focus:ring-1 focus:ring-[#107c41] transition-all font-medium"
               />
             </div>
 
@@ -2582,18 +2581,18 @@ export default function Home() {
                   <div
                     key={lec.id}
                     onClick={() => setCurrentLecture(lec)}
-                    className={`p-3 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all duration-200 cursor-pointer flex items-center justify-between ${
+                    className={`p-3 sm:p-3.5 rounded-xl border transition-all duration-200 cursor-pointer flex items-center justify-between ${
                       isCurrent
-                        ? "bg-gradient-to-r from-slate-900 to-slate-800/90 border-cyan-500/60 shadow-lg shadow-cyan-500/10 ring-1 ring-cyan-500/40"
-                        : "bg-slate-900/60 hover:bg-slate-900 border-slate-800/80 hover:border-slate-700"
+                        ? "bg-[#f0fdf4] border-2 border-emerald-300 shadow-sm ring-1 ring-emerald-300"
+                        : "bg-white hover:bg-slate-50 border-slate-200 hover:border-slate-300"
                     }`}
                   >
                     <div className="flex items-start space-x-2.5 sm:space-x-3 overflow-hidden pr-2">
                       <div
-                        className={`w-6 h-6 rounded-lg border flex items-center justify-center text-xs font-mono font-bold shrink-0 mt-0.5 ${
+                        className={`w-6 h-6 rounded-md border flex items-center justify-center text-xs font-mono font-bold shrink-0 mt-0.5 ${
                           isCurrent
-                            ? "bg-cyan-500/20 border-cyan-400 text-cyan-300"
-                            : "bg-slate-950 border-slate-800 text-slate-400"
+                            ? "bg-[#107c41] border-[#107c41] text-white shadow-sm"
+                            : "bg-slate-100 border-slate-200 text-slate-600"
                         }`}
                       >
                         {lec.id < 10 ? `0${lec.id}` : lec.id}
@@ -2603,18 +2602,18 @@ export default function Home() {
                         <div className="flex items-center space-x-1.5 mb-0.5">
                           <span
                             className={`text-[10px] sm:text-[11px] font-extrabold ${
-                              isCurrent ? "text-cyan-400" : "text-slate-400"
+                              isCurrent ? "text-[#107c41]" : "text-slate-500"
                             }`}
                           >
                             {lang === "en" ? `Lesson ${lec.id}` : `${lec.id}강`}
                           </span>
                           {isCurrent && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#107c41] animate-ping"></span>
                           )}
                         </div>
                         <h4
                           className={`text-xs font-bold leading-snug break-keep ${
-                            isCurrent ? "text-white" : "text-slate-300"
+                            isCurrent ? "text-[#107c41] font-black" : "text-slate-800"
                           }`}
                         >
                           {getLectureTitle(lec, lang)}
@@ -2623,20 +2622,20 @@ export default function Home() {
                     </div>
 
                     <div className="flex flex-col items-end shrink-0 pl-2">
-                      <span className="text-[10px] sm:text-[11px] font-semibold text-slate-500">{lec.duration}</span>
+                      <span className="text-[10px] sm:text-[11px] font-bold text-slate-500">{lec.duration}</span>
                       {getLectureProgressPercent(lec) > 0 && (
                         <span
                           className={`text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded mt-1 border ${
                             getLectureProgressPercent(lec) >= 90
-                              ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
-                              : "bg-cyan-500/10 text-cyan-400 border-cyan-500/30"
+                              ? "bg-[#f0fdf4] text-[#107c41] border-emerald-200"
+                              : "bg-slate-100 text-slate-700 border-slate-300"
                           }`}
                         >
                           {getLectureProgressPercent(lec) >= 90 ? "✓ 100%" : `${getLectureProgressPercent(lec)}%`}
                         </span>
                       )}
                       {isCurrent && getLectureProgressPercent(lec) === 0 && (
-                        <span className="text-[9px] sm:text-[10px] font-bold text-cyan-400 tracking-wider uppercase mt-1">
+                        <span className="text-[9px] sm:text-[10px] font-extrabold bg-[#107c41] text-white px-1.5 py-0.5 rounded uppercase mt-1">
                           {lang === "en" ? "Playing" : "재생 중"}
                         </span>
                       )}
@@ -3996,90 +3995,90 @@ export default function Home() {
         </div>
       )}
 
-      {/* NOMAD CODERS STYLE AUTH MODAL (Login & Join with Kakao & Google) */}
+      {/* AUTH MODAL (Login & Join - Microsoft Excel Emerald Green Theme) */}
       {showAuthModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#141923]/90 backdrop-blur-md animate-fade-in">
-          <div className="w-full max-w-md bg-[#1e2638] border border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 relative text-slate-100 font-sans">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
+          <div className="excel-card w-full max-w-md bg-white border-2 border-emerald-300 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6 relative text-slate-900 font-sans">
             {/* Top Header Bar inside Modal */}
-            <div className="flex items-center justify-between border-b border-slate-700/70 pb-4">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-4">
               {/* Logo */}
               <div className="flex items-center space-x-2">
                 {/* eslint-disable-next-html-link */}
                 <img
                   src="/logo.jpg"
                   alt="WorkFree Market 로고"
-                  className="w-7 h-7 rounded-lg object-cover border border-slate-700 bg-white"
+                  className="w-7 h-7 rounded-lg object-cover border border-slate-200 bg-white"
                 />
-                <span className="font-extrabold text-sm text-white tracking-tight">WorkFree Market</span>
+                <span className="font-black text-base text-slate-900 tracking-tight font-display">WorkFree Market</span>
               </div>
 
               {/* Tab Switcher & Close */}
               <div className="flex items-center space-x-3">
                 <button
                   onClick={() => setAuthTab(authTab === "join" ? "login" : "join")}
-                  className="text-xs text-cyan-400 font-bold hover:underline cursor-pointer"
+                  className="text-xs text-[#107c41] font-extrabold hover:underline cursor-pointer"
                 >
                   {authTab === "join" ? "Login" : "Join"}
                 </button>
                 <button
                   onClick={() => setShowAuthModal(false)}
-                  className="text-slate-400 hover:text-white text-xl font-bold p-1 cursor-pointer"
+                  className="text-slate-400 hover:text-slate-900 text-xl font-bold p-1 cursor-pointer"
                 >
                   ✕
                 </button>
               </div>
             </div>
 
-            {/* Main Form Box (Rounded Slate-800 Container matching screenshot) */}
-            <div className="p-6 rounded-2xl bg-[#2b3548] border border-slate-700 space-y-4 shadow-inner">
+            {/* Main Form Box */}
+            <div className="p-5 sm:p-6 rounded-xl bg-slate-50 border border-slate-200 space-y-4 shadow-sm">
               {authTab === "join" && (
                 <div className="space-y-1.5 text-left">
-                  <label className="block text-xs font-bold text-slate-300">{t("authNameLabel", lang)}</label>
+                  <label className="block text-xs font-extrabold text-slate-800">{t("authNameLabel", lang)}</label>
                   <input
                     type="text"
                     placeholder={t("authNamePlaceholder", lang)}
                     value={authName}
                     onChange={(e) => setAuthName(e.target.value)}
-                    className="w-full bg-[#1e2638] border border-slate-600 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-all"
+                    className="w-full bg-white border border-slate-300 rounded-lg px-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#107c41] focus:ring-1 focus:ring-[#107c41] transition-all font-medium"
                   />
                 </div>
               )}
 
               <div className="space-y-1.5 text-left">
-                <label className="block text-xs font-bold text-slate-300">{t("authEmailLabel", lang)}</label>
+                <label className="block text-xs font-extrabold text-slate-800">{t("authEmailLabel", lang)}</label>
                 <input
                   type="email"
                   placeholder={t("authEmailPlaceholder", lang)}
                   value={authEmail}
                   onChange={(e) => setAuthEmail(e.target.value)}
-                  className="w-full bg-[#1e2638] border border-slate-600 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition-all font-mono"
+                  className="w-full bg-white border border-slate-300 rounded-lg px-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#107c41] focus:ring-1 focus:ring-[#107c41] transition-all font-mono"
                 />
               </div>
 
               {authTab === "join" && (
-                <div className="space-y-2.5 pt-1 text-left text-[11px] text-slate-300">
+                <div className="space-y-2.5 pt-1 text-left text-[11px] text-slate-600">
                   <div className="flex items-center justify-between">
                     <label className="flex items-center space-x-2 cursor-pointer select-none">
                       <input
                         type="checkbox"
                         checked={agreeTerms}
                         onChange={(e) => setAgreeTerms(e.target.checked)}
-                        className="w-4 h-4 rounded bg-slate-900 border-slate-600 text-cyan-500 accent-cyan-500 cursor-pointer"
+                        className="w-4 h-4 rounded border-slate-300 text-[#107c41] accent-[#107c41] cursor-pointer"
                       />
-                      <span className="text-cyan-300 font-semibold">{t("agreeTerms", lang)}</span>
+                      <span className="text-slate-800 font-bold">{t("agreeTerms", lang)}</span>
                     </label>
                     <div className="flex items-center space-x-1.5 shrink-0">
                       <button
                         type="button"
                         onClick={() => setShowPrivacyModal(true)}
-                        className="text-[10px] text-cyan-400 hover:underline font-bold cursor-pointer"
+                        className="text-[10px] text-[#107c41] hover:underline font-bold cursor-pointer"
                       >
                         {t("privacyBtn", lang)}
                       </button>
                       <button
                         type="button"
                         onClick={() => setShowTermsModal(true)}
-                        className="text-[10px] text-cyan-400 hover:underline font-bold cursor-pointer"
+                        className="text-[10px] text-[#107c41] hover:underline font-bold cursor-pointer"
                       >
                         {t("termsBtn", lang)}
                       </button>
@@ -4092,14 +4091,14 @@ export default function Home() {
                         type="checkbox"
                         checked={agreeMarketing}
                         onChange={(e) => setAgreeMarketing(e.target.checked)}
-                        className="w-4 h-4 rounded bg-slate-900 border-slate-600 text-cyan-500 accent-cyan-500 cursor-pointer"
+                        className="w-4 h-4 rounded border-slate-300 text-[#107c41] accent-[#107c41] cursor-pointer"
                       />
-                      <span className="text-slate-400">{t("agreeMarketing", lang)}</span>
+                      <span className="text-slate-600 font-medium">{t("agreeMarketing", lang)}</span>
                     </label>
                     <button
                       type="button"
                       onClick={() => setShowMarketingModal(true)}
-                      className="text-[10px] text-cyan-400 hover:underline font-bold cursor-pointer"
+                      className="text-[10px] text-[#107c41] hover:underline font-bold cursor-pointer"
                     >
                       {t("detailBtn", lang)}
                     </button>
@@ -4146,7 +4145,7 @@ export default function Home() {
                   setShowAuthModal(false);
                   alert(`📩 ${authEmail} (으)로 1초 로그인 메일이 발송되었습니다!\n\n이메일함(Gmail/네이버 등)으로 이동하셔서 [로그인 ➔] 버튼을 클릭해 주세요.`);
                 }}
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:from-yellow-300 hover:to-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-yellow-500/20 transition-all active:scale-95 cursor-pointer mt-2 text-center"
+                className="w-full py-3.5 rounded-lg excel-btn-primary font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer mt-2 text-center"
               >
                 {t("sendEmailLink", lang)}
               </button>
@@ -4154,8 +4153,8 @@ export default function Home() {
 
             {/* Divider Line */}
             <div className="relative flex items-center justify-center my-2">
-              <div className="border-t border-slate-700/80 w-full"></div>
-              <span className="bg-[#1e2638] px-3 text-[11px] text-slate-400 font-medium absolute">
+              <div className="border-t border-slate-200 w-full"></div>
+              <span className="bg-white px-3 text-[11px] text-slate-500 font-bold absolute">
                 {t("orSocialText", lang)} {authTab === "join" ? t("switchToJoin", lang).replace(" ➔", "") : t("switchToLogin", lang).replace(" ➔", "")}
               </span>
             </div>
@@ -4166,7 +4165,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={handleKakaoLogin}
-                className="w-full py-3 px-4 rounded-xl bg-[#FEE500] hover:bg-[#FADA00] text-[#191919] font-bold text-xs sm:text-sm shadow-md flex items-center justify-center space-x-2.5 transition-all active:scale-95 cursor-pointer"
+                className="w-full py-3 px-4 rounded-lg bg-[#FEE500] hover:bg-[#FADA00] text-[#191919] font-extrabold text-xs sm:text-sm shadow-sm flex items-center justify-center space-x-2.5 transition-all cursor-pointer"
               >
                 <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
                   <path d="M12 3c-4.97 0-9 3.185-9 7.115 0 2.557 1.707 4.8 4.27 6.054-.188.702-.682 2.545-.78 2.94-.122.49.178.483.376.352.155-.103 2.466-1.675 3.468-2.356.544.08 1.103.125 1.666.125 4.97 0 9-3.186 9-7.115S16.97 3 12 3z" />
@@ -4175,14 +4174,14 @@ export default function Home() {
               </button>
             </div>
 
-            {/* Mode Switch Link matching screenshot */}
-            <div className="text-center text-xs text-slate-300 font-medium">
+            {/* Mode Switch Link */}
+            <div className="text-center text-xs text-slate-600 font-medium">
               {authTab === "join" ? (
                 <span>
                   {t("alreadyHaveAccount", lang)}{" "}
                   <button
                     onClick={() => setAuthTab("login")}
-                    className="text-cyan-400 font-bold hover:underline cursor-pointer"
+                    className="text-[#107c41] font-extrabold hover:underline cursor-pointer"
                   >
                     {t("switchToLogin", lang)}
                   </button>
@@ -4192,7 +4191,7 @@ export default function Home() {
                   {t("dontHaveAccount", lang)}{" "}
                   <button
                     onClick={() => setAuthTab("join")}
-                    className="text-cyan-400 font-bold hover:underline cursor-pointer"
+                    className="text-[#107c41] font-extrabold hover:underline cursor-pointer"
                   >
                     {t("switchToJoin", lang)}
                   </button>
