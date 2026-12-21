@@ -825,6 +825,43 @@ export class SantaRenderer {
   private ambient = 0.75;
   private tl: Timeline;
   showGuide = false;
+  /** When set, frames come from this (AI-generated) video instead of the drawn Santa. */
+  video: HTMLVideoElement | null = null;
+  /** Show only the graded room (no Santa) - used as the free preview of the AI product. */
+  hideSanta = false;
+  private vLow: HTMLCanvasElement | null = null;
+
+  get mainEnd() {
+    if (this.video && isFinite(this.video.duration)) return this.video.duration;
+    return this.tl.mainEnd;
+  }
+
+  private drawVideoFrame() {
+    const v = this.video!;
+    const lowW = Math.round(this.W * 0.75);
+    const lowH = Math.round(this.H * 0.75);
+    if (!this.vLow) this.vLow = document.createElement("canvas");
+    if (this.vLow.width !== lowW || this.vLow.height !== lowH) {
+      this.vLow.width = lowW;
+      this.vLow.height = lowH;
+    }
+    const lc = this.vLow.getContext("2d", { willReadFrequently: true })!;
+    const iw = v.videoWidth || lowW;
+    const ih = v.videoHeight || lowH;
+    const k = Math.max(lowW / iw, lowH / ih);
+    lc.drawImage(v, (lowW - iw * k) / 2, (lowH - ih * k) / 2, iw * k, ih * k);
+    const id = lc.getImageData(0, 0, lowW, lowH);
+    gradeImage(id.data, this.cfg.mode, false, this.ambient);
+    lc.putImageData(id, 0, 0);
+    const ctx = this.ctx;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(this.vLow, 0, 0, this.W, this.H);
+    const vg = ctx.createRadialGradient(this.W / 2, this.H / 2, Math.min(this.W, this.H) * 0.35, this.W / 2, this.H / 2, Math.max(this.W, this.H) * 0.75);
+    vg.addColorStop(0, "rgba(0,0,0,0)");
+    vg.addColorStop(1, "rgba(0,0,0,0.45)");
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, this.W, this.H);
+  }
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
@@ -850,6 +887,7 @@ export class SantaRenderer {
   }
 
   get duration() {
+    if (this.video && isFinite(this.video.duration)) return this.video.duration + (this.cfg.endingCaption ? 4 : 0);
     return this.tl.duration;
   }
 
@@ -924,8 +962,9 @@ export class SantaRenderer {
     ctx.save();
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "source-over";
-    // tiny exposure flicker
-    ctx.drawImage(this.bg, 0, 0);
+    const actorsOn = !this.video && !this.hideSanta;
+    if (this.video) this.drawVideoFrame();
+    else ctx.drawImage(this.bg, 0, 0);
 
     // shadows (direct, soft)
     const shadow = (cx: number, rw: number) => {
@@ -942,8 +981,8 @@ export class SantaRenderer {
       ctx.fill();
       ctx.restore();
     };
-    if (st.giftPlaced) shadow(tl.giftWorldX + 2 * giftScale, 17 * giftScale);
-    if (st.santaX !== null) shadow(st.santaX + st.facing * 2 * giftScale, 30 * giftScale);
+    if (actorsOn && st.giftPlaced) shadow(tl.giftWorldX + 2 * giftScale, 17 * giftScale);
+    if (actorsOn && st.santaX !== null) shadow(st.santaX + st.facing * 2 * giftScale, 30 * giftScale);
 
     // actors on low-res layer
     const ac = this.actorsCtx;
@@ -954,7 +993,7 @@ export class SantaRenderer {
     ac.clearRect(0, 0, aw, ah);
     ac.setTransform(ks, 0, 0, ks, 0, 0);
     let any = false;
-    if (st.giftPlaced) {
+    if (actorsOn && st.giftPlaced) {
       ac.save();
       ac.translate(tl.giftWorldX, floorPx);
       ac.scale(giftScale, giftScale);
@@ -962,7 +1001,7 @@ export class SantaRenderer {
       ac.restore();
       any = true;
     }
-    if (st.santaX !== null) {
+    if (actorsOn && st.santaX !== null) {
       drawSanta(ac, st.santaX, floorPx, santaH, st.facing, st.pose, cfg.giftColor);
       any = true;
     }
@@ -1005,7 +1044,7 @@ export class SantaRenderer {
 
     this.drawHud(t);
     if (this.showGuide) this.drawGuide();
-    if (cfg.endingCaption && t > tl.mainEnd) this.drawEnding(t - tl.mainEnd);
+    if (cfg.endingCaption && t > this.mainEnd) this.drawEnding(t - this.mainEnd);
     if (cfg.watermark) this.drawWatermark();
     ctx.restore();
   }
@@ -1048,7 +1087,7 @@ export class SantaRenderer {
     // timestamp
     const start = new Date(cfg.startTime || DEFAULT_CONFIG.startTime);
     const valid = !isNaN(start.getTime());
-    const d = new Date((valid ? start.getTime() : Date.now()) + Math.floor(Math.min(t, this.tl.mainEnd) + 17) * 1000);
+    const d = new Date((valid ? start.getTime() : Date.now()) + Math.floor(Math.min(t, this.mainEnd) + 17) * 1000);
     const p2 = (n: number) => String(n).padStart(2, "0");
     const wd = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
     const ts = `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())} (${wd}) ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
@@ -1140,7 +1179,7 @@ export class SantaRenderer {
     ctx.font = `800 ${Math.round(bh * 0.48)}px "Pretendard", sans-serif`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("미리보기 · 990원 결제 시 워터마크 없는 원본 영상", W / 2, H * 0.5);
+    ctx.fillText("미리보기 · 결제하면 AI가 이 장면에 진짜 산타를 등장시켜요", W / 2, H * 0.5);
     ctx.restore();
   }
 }
@@ -1190,16 +1229,34 @@ export function recordVideo(
     };
     rec.onerror = (e) => reject((e as unknown as { error?: Error }).error || new Error("녹화 오류"));
     const D = renderer.duration;
-    renderer.render(0);
-    rec.start(250);
-    const t0 = performance.now();
-    const tick = () => {
-      const t = (performance.now() - t0) / 1000;
-      renderer.render(Math.min(t, D));
-      onProgress(Math.min(1, t / D));
-      if (t < D + 0.15) requestAnimationFrame(tick);
-      else rec.stop();
+    const v = renderer.video;
+    const begin = () => {
+      renderer.render(0);
+      rec.start(250);
+      const t0 = performance.now();
+      let endedAt = 0;
+      const tick = () => {
+        let t: number;
+        if (v) {
+          // follow the real playback clock of the AI video, then the ending caption
+          if (v.ended || v.currentTime >= v.duration - 0.03) {
+            if (!endedAt) endedAt = performance.now();
+            t = v.duration + (performance.now() - endedAt) / 1000;
+          } else t = v.currentTime;
+        } else t = (performance.now() - t0) / 1000;
+        renderer.render(Math.min(t, D));
+        onProgress(Math.min(1, t / D));
+        if (t < D + 0.15) requestAnimationFrame(tick);
+        else rec.stop();
+      };
+      requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+    if (v) {
+      v.pause();
+      v.muted = true;
+      v.loop = false;
+      v.currentTime = 0;
+      v.play().then(begin, reject);
+    } else begin();
   });
 }

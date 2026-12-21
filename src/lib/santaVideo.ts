@@ -17,11 +17,16 @@ export const SANTA_PROMPT = [
 export const SANTA_NEGATIVE =
   "cartoon, animation, 3D render, CGI, illustration, camera movement, zoom, cut, text, subtitles, watermark, distorted face, extra limbs, morphing furniture";
 
+// Model ids with a "/" (e.g. google/veo-3.1-lite-generate-001) go through Vercel AI Gateway
+// (auth is automatic on Vercel). Bare ids (e.g. veo-3.1-fast-generate-preview) use GEMINI_API_KEY directly.
+const DEFAULT_MODEL = "google/veo-3.1-lite-generate-001";
+
 function videoModel(modelId?: string) {
+  const id = modelId || process.env.SANTA_VIDEO_MODEL || DEFAULT_MODEL;
+  if (id.includes("/")) return id;
   const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY;
   if (!apiKey) throw new Error("GEMINI_API_KEY is not configured");
-  const google = createGoogle({ apiKey });
-  return google.video(modelId || process.env.SANTA_VIDEO_MODEL || "veo-3.1-fast-generate-preview");
+  return createGoogle({ apiKey }).video(id);
 }
 
 export async function generateSantaVideo(opts: {
@@ -37,6 +42,7 @@ export async function generateSantaVideo(opts: {
     aspectRatio: opts.aspect,
     duration: 8,
     maxRetries: 1,
+    poll: { intervalMs: 5000, timeoutMs: 280000 },
     providerOptions: {
       google: {
         personGeneration: "allow_adult",
@@ -44,6 +50,8 @@ export async function generateSantaVideo(opts: {
         pollIntervalMs: 5000,
         pollTimeoutMs: 280000,
       },
+      vertex: { personGeneration: "allow_adult", negativePrompt: SANTA_NEGATIVE },
+      bytedance: { watermark: false },
     },
   });
   return { data: video.uint8Array, mediaType: video.mediaType || "video/mp4" };
