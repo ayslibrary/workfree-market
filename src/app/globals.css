@@ -163,3 +163,23 @@ body {
 
 
 
+
+/* ===== Santa CCTV landing (/santa) ===== */
+.santa-root {
+  background: radial-gradient(1200px 600px at 20% -10%, #24386e 0%, transparent 60%),
+    radial-gradient(900px 500px at 100% 10%, #5a1020 0%, transparent 55%),
+    linear-gradient(180deg, #0b1530 0%, #0a1126 60%, #070b1a 100%);
+}
+.santa-flake {
+  position: absolute;
+  top: -20px;
+  color: #fff;
+  animation-name: santa-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes santa-fall {
+  0% { transform: translate3d(0, -20px, 0) rotate(0deg); }
+  50% { transform: translate3d(20px, 50vh, 0) rotate(180deg); }
+  100% { transform: translate3d(-10px, 105vh, 0) rotate(360deg); }
+}

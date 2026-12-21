@@ -1029,6 +1029,13 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#f8fafc] text-slate-900 font-sans selection:bg-[#107c41] selection:text-white">
+      {/* Christmas promo: Santa CCTV composite video */}
+      <a
+        href="/santa"
+        className="block bg-gradient-to-r from-[#8a0b20] via-[#c8102e] to-[#0f5132] text-white text-center text-xs sm:text-sm font-extrabold py-2 px-3 hover:brightness-110"
+      >
+        🎅 우리 집 홈캠에 산타가 찍혔다?! 거실 사진 한 장으로 산타 CCTV 영상 만들기 — 단 990원 ›
+      </a>
       {/* Top Microsoft Excel Ribbon Tab Header Navigation Bar */}
       <header className="sticky top-0 z-[60] excel-ribbon-header border-b border-emerald-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between h-12">
