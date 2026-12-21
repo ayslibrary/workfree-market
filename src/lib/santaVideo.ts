@@ -17,21 +17,22 @@ export const SANTA_PROMPT = [
 export const SANTA_NEGATIVE =
   "cartoon, animation, 3D render, CGI, illustration, camera movement, zoom, cut, text, subtitles, watermark, distorted face, extra limbs, morphing furniture";
 
-function videoModel() {
+function videoModel(modelId?: string) {
   const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY;
   if (!apiKey) throw new Error("GEMINI_API_KEY is not configured");
   const google = createGoogle({ apiKey });
-  return google.video(process.env.SANTA_VIDEO_MODEL || "veo-3.1-lite-generate-preview");
+  return google.video(modelId || process.env.SANTA_VIDEO_MODEL || "veo-3.1-fast-generate-preview");
 }
 
 export async function generateSantaVideo(opts: {
   image?: Uint8Array | null;
   aspect: "16:9" | "9:16";
   prompt?: string;
+  modelId?: string;
 }): Promise<{ data: Uint8Array; mediaType: string }> {
   const text = opts.prompt || SANTA_PROMPT;
   const { video } = await generateVideo({
-    model: videoModel(),
+    model: videoModel(opts.modelId),
     prompt: opts.image ? { image: opts.image, text } : text,
     aspectRatio: opts.aspect,
     duration: 8,
