@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { put } from "@vercel/blob";
+import { list, put } from "@vercel/blob";
 
 export const maxDuration = 120;
 
@@ -43,7 +43,7 @@ async function geminiTts(seg: Seg, model: string): Promise<Uint8Array> {
       }),
     });
     if (res.status === 429 && attempt < 3) {
-      await new Promise((r) => setTimeout(r, 20000));
+      await new Promise((r) => setTimeout(r, 8000));
       continue;
     }
     if (!res.ok) throw new Error(`gemini ${res.status}: ${(await res.text()).slice(0, 300)}`);
@@ -63,6 +63,10 @@ export async function GET(req: Request) {
   if (!token || url.searchParams.get("token") !== token || process.env.VERCEL_ENV === "production") {
     return NextResponse.json({ ok: false }, { status: 404 });
   }
+  if (url.searchParams.get("list")) {
+    const r = await list({ prefix: url.searchParams.get("list") || "shorts/", limit: 500 });
+    return NextResponse.json(r.blobs.map((b) => [b.pathname, b.url, b.uploadedAt]));
+  }
   let segs: Seg[];
   try {
     segs = JSON.parse(Buffer.from(url.searchParams.get("segs") || "", "base64url").toString("utf8"));
@@ -75,7 +79,7 @@ export async function GET(req: Request) {
   const model = url.searchParams.get("model") || "gemini-2.5-flash-preview-tts";
   const t0 = Date.now();
   for (const s of segs) {
-    if (Date.now() - t0 > 100_000) {
+    if (Date.now() - t0 > 45_000) {
       errors[s.id] = "time budget";
       continue;
     }
