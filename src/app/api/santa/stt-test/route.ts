@@ -60,3 +60,36 @@ export async function GET(req: Request) {
   if (res.ok && url.searchParams.get("keep") !== "1") await del(blobs.map((b) => b.url));
   return NextResponse.json({ ok: res.ok, bytes: audio.length, chunks: blobs.length, text, error: res.ok ? undefined : j });
 }
+
+// Direct variant without Blob storage: POST ?token=...&model=...&prompt=...  (body = raw audio bytes)
+export async function POST(req: Request) {
+  const url = new URL(req.url);
+  const token = process.env.SANTA_ADMIN_TOKEN;
+  if (!token || url.searchParams.get("token") !== token || process.env.VERCEL_ENV === "production") {
+    return NextResponse.json({ ok: false }, { status: 404 });
+  }
+  const audio = Buffer.from(await req.arrayBuffer());
+  const prompt =
+    url.searchParams.get("prompt") ||
+    "Transcribe this audio verbatim. Write Korean in Hangul and Japanese in Japanese script. Output only the text.";
+  const res = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${url.searchParams.get("model") || "gemini-3.5-flash"}:generateContent`,
+    {
+      method: "POST",
+      headers: { "x-goog-api-key": process.env.GEMINI_API_KEY || "", "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [
+          {
+            parts: [
+              { inlineData: { mimeType: url.searchParams.get("mime") || "audio/ogg", data: audio.toString("base64") } },
+              { text: prompt },
+            ],
+          },
+        ],
+      }),
+    },
+  );
+  const j = await res.json();
+  const text = j?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text || "").join("") || "";
+  return NextResponse.json({ ok: res.ok, bytes: audio.length, text, error: res.ok ? undefined : j });
+}
